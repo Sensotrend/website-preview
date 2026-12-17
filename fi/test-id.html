@@ -10,14 +10,34 @@
 <form id="test-id-form" class="test-form" novalidate>
 <fieldset id="test-fields" disabled>
 <label for="date">Kuvitteellinen syntymäaika<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
-<label for="separator">Välimerkki<select id="separator" name="separator" required><option value="-">-</option></select></label>
+<label for="separator">Välimerkki<select id="separator" name="separator" required><option value="+">+ — 1800–1899 (plusmerkki)</option>
+<option value="-" selected>- — 1900–1999 (yhdysmerkki)</option>
+<option value="Y">Y — 1900–1999 (uusi)</option>
+<option value="X">X — 1900–1999 (uusi)</option>
+<option value="W">W — 1900–1999 (uusi)</option>
+<option value="V">V — 1900–1999 (uusi)</option>
+<option value="U">U — 1900–1999 (uusi)</option>
+<option value="A">A — 2000–2099</option>
+<option value="B">B — 2000–2099 (uusi)</option>
+<option value="C">C — 2000–2099 (uusi)</option>
+<option value="D">D — 2000–2099 (uusi)</option>
+<option value="E">E — 2000–2099 (uusi)</option>
+<option value="F">F — 2000–2099 (uusi)</option></select></label>
 <fieldset class="test-sex"><legend>Tunnuksen sukupuolitieto</legend><label><input id="female" type="radio" name="sex" value="female" checked> Nainen (parillinen)</label><label><input id="male" type="radio" name="sex" value="male"> Mies (pariton)</label></fieldset>
 <label for="sequence">Yksilönumero (9 + kaksi numeroa)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00" aria-describedby="sequence-help"></span></label>
 <p id="sequence-help" class="form-note">Ensimmäinen numero on aina 9. Kaksi viimeistä määrittävät testitunnuksen yksilönumeron.</p></fieldset>
 <noscript><p>Generaattori tarvitsee JavaScriptin toimiakseen.</p></noscript>
 </form>
 <section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading">Testitunnus</h2><input id="identifier" class="identifier" type="text" readonly aria-label="Testitunnus" value="" autocomplete="off" spellcheck="false"><p class="checksum-line">Tarkistusmerkki: <output id="checksum">—</output></p><button class="button light" id="copy" type="button" disabled>Kopioi tunnus</button><p class="test-status" id="test-status" role="status" aria-live="polite"></p><p class="test-local">Laskenta tapahtuu selaimessasi. Tietoja ei lähetetä eikä tallenneta palveluun.</p></section>
-<div class="test-explainer"><h2>Tunnuksen muoto</h2><p>Tunnus koostuu syntymäajasta, välimerkistä, kolminumeroisesta yksilönumerosta ja tarkistusmerkistä. Tarkistusmerkki lasketaan automaattisesti. Työkalu tukee myös vuonna 2023 käyttöön otettuja uusia välimerkkejä.</p><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Henkilötunnuksen määräytyminen (Finlex)</a></div>
+<section class="test-decode" aria-labelledby="decode-heading"><h2 id="decode-heading">Pura valmis testitunnus</h2><p>Syötä valmis testitunnus, niin generaattori päivittää syntymäajan, välimerkin, yksilönumeron ja sukupuolitiedon.</p>
+<form id="decode-form" class="test-form" novalidate><fieldset id="decode-fields" disabled><label for="existing-identifier">Valmis testitunnus</label><div class="decode-controls"><input id="existing-identifier" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-describedby="decode-help"><button class="button" type="submit">Pura tunnus</button></div><p id="decode-help" class="form-note">Vain testitunnukset, joiden yksilönumero alkaa numerolla 9.</p></fieldset><p id="decode-status" class="test-status" role="status" aria-live="polite"></p></form></section>
+<section class="test-explainer"><h2>Tunnuksen rakenne</h2><dl class="test-breakdown"><div><dt><code id="part-day">—</code><span>Päivä</span></dt><dd>Kaksi numeroa, 01–31.</dd></div>
+<div><dt><code id="part-month">—</code><span>Kuukausi</span></dt><dd>Kaksi numeroa, 01–12.</dd></div>
+<div><dt><code id="part-year">—</code><span>Vuosi</span></dt><dd>Syntymävuoden kaksi viimeistä numeroa.</dd></div>
+<div><dt><code id="part-separator">—</code><span>Välimerkki</span></dt><dd>Ilmaisee syntymävuosisadan. Uudet välimerkit lisäävät käytettävissä olevien tunnusten määrää.</dd></div>
+<div><dt><code id="part-prefix">—</code><span>Testitunnuksen alkumerkki</span></dt><dd>Tässä generaattorissa aina 9. Käytössä on testitunnusten ja tilapäisten tunnusten alue 900–999, ei varsinaisten henkilötunnusten yksilönumeroalue.</dd></div>
+<div><dt><code id="part-sequence">—</code><span>Kaksi viimeistä numeroa</span></dt><dd>Yhdessä alkunumeron kanssa muodostavat yksilönumeron. Viimeinen numero on naisella parillinen ja miehellä pariton.</dd></div>
+<div><dt><code id="part-check">—</code><span>Tarkistusmerkki</span></dt><dd>Numero tai kirjain, joka lasketaan syntymäajan kuudesta numerosta ja kolminumeroisesta yksilönumerosta jakojäännöksen avulla (jakaja 31).</dd></div></dl><p>Välimerkit Y, X, W, V, U ja B–F otettiin käyttöön vuonna 2023.</p><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Henkilötunnuksen määräytyminen (Finlex)</a></section>
 </div></section>
 </main><footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html"><img src="../assets/sensotrend-logo.svg" width="170" height="53" alt="Sensotrend"></a><p>Terveystiedot ihmisten hyödyksi.</p></div>
 <nav class="footer-nav" aria-label="Alatunniste"><a href="products.html">Tuotteet</a><a href="projects.html">Hankkeet</a><a href="about.html">Meistä</a><a href="contact.html">Yhteystiedot</a><a href="privacy.html">Tietosuoja</a></nav>

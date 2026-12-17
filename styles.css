@@ -202,3 +202,19 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
 .test-explainer{grid-column:1/-1;max-width:780px;border-top:1px solid var(--line);padding-top:30px}
 @media(max-width:790px){.utility-heading{padding:50px 0 38px}.policy-layout,.test-layout{grid-template-columns:1fr;gap:30px}.policy-nav{position:static;display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:24px;border-bottom:1px solid var(--line)}.policy-copy section{scroll-margin-top:80px}.test-sex label{font-size:15px}.identifier{font-size:clamp(1.25rem,5vw,2rem)}}
 @media(max-width:360px){.test-form .test-sex{grid-template-columns:1fr}}
+
+/* Test identifier decoder and live component breakdown. */
+.test-decode{grid-column:1/-1;min-width:0;max-width:780px;border-top:1px solid var(--line);padding-top:30px}
+.test-decode h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:18px}
+.test-decode .form-note{margin-top:8px}
+.test-decode .test-status:empty{display:none}
+.decode-controls{display:flex;align-items:stretch;gap:12px;margin-top:8px}
+.decode-controls input{flex:1;min-width:0}
+.decode-controls .button{flex-shrink:0;white-space:nowrap}
+.decode-controls input[aria-invalid=true]{border-color:#ad263b}
+.test-breakdown{margin:0 0 24px}
+.test-breakdown>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.test-breakdown dt{display:flex;gap:12px;align-items:baseline;font-weight:700;min-width:0}
+.test-breakdown code{min-width:3ch;color:var(--blue);font:700 1.15rem/1.5 monospace;text-align:center}
+.test-breakdown dd{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:540px){.decode-controls{flex-wrap:wrap}.decode-controls input{flex-basis:100%}.test-breakdown>div{grid-template-columns:1fr;gap:4px}.test-breakdown dd{padding-left:0}}
