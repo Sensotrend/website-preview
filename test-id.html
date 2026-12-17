@@ -1,45 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F2EA"><title>Finnish test ID generator — Sensotrend</title><meta name="description" content="A client-side tool for generating Finnish personal identity code–formatted test identifiers."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=test-id-2"><link rel="alternate" hreflang="fi" href="fi/test-id.html"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F2EA"><title>Finnish test ID generator — Sensotrend</title><meta name="description" content="A client-side tool for generating Finnish personal identity code–formatted test identifiers."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=test-id-3"><link rel="alternate" hreflang="fi" href="fi/test-id.html"></head>
 <body class="utility-page test-id-page"><a href="#main" class="skip-link">Skip to content</a><header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html" aria-label="Sensotrend home"><img src="assets/sensotrend-logo.svg" alt="Sensotrend" width="181" height="57"></a>
 
 <nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="products.html">Products</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="language-switch" data-language-switch href="fi/test-id.html" hreflang="fi" lang="fi">Suomeksi</a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button></div></header>
 <main id="main">
-<section class="section utility-heading"><div class="container"><h1>Finnish test ID generator.</h1><p class="intro">Generate a Finnish personal identity code–formatted test identifier for software and integration development.</p><p class="review-notice">Use fictional birth dates and identifiers only in test environments. The generator does not issue official identity codes; never use its output to identify a real person.</p></div></section>
+<section class="section utility-heading"><div class="container"><h1>Finnish test ID generator.</h1></div></section>
 <section class="section section-line surface"><div class="container test-layout">
 <form id="test-id-form" class="test-form" novalidate>
 <fieldset id="test-fields" disabled>
-<label for="date">Fictional date of birth<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
+<label for="date">Date of birth<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
 <label for="separator">Century separator<select id="separator" name="separator" required><option value="+">+ — 1800–1899 (plus sign)</option>
 <option value="-" selected>- — 1900–1999 (hyphen)</option>
-<option value="Y">Y — 1900–1999 (additional)</option>
-<option value="X">X — 1900–1999 (additional)</option>
-<option value="W">W — 1900–1999 (additional)</option>
-<option value="V">V — 1900–1999 (additional)</option>
-<option value="U">U — 1900–1999 (additional)</option>
+<option value="Y">Y — 1900–1999</option>
+<option value="X">X — 1900–1999</option>
+<option value="W">W — 1900–1999</option>
+<option value="V">V — 1900–1999</option>
+<option value="U">U — 1900–1999</option>
 <option value="A">A — 2000–2099</option>
-<option value="B">B — 2000–2099 (additional)</option>
-<option value="C">C — 2000–2099 (additional)</option>
-<option value="D">D — 2000–2099 (additional)</option>
-<option value="E">E — 2000–2099 (additional)</option>
-<option value="F">F — 2000–2099 (additional)</option></select></label>
-<fieldset class="test-sex"><legend>Sex encoded in the identifier</legend><label><input id="female" type="radio" name="sex" value="female" checked> Female (even)</label><label><input id="male" type="radio" name="sex" value="male"> Male (odd)</label></fieldset>
-<label for="sequence">Individual number (9 + two digits)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00" aria-describedby="sequence-help"></span></label>
-<p id="sequence-help" class="form-note">The first digit is fixed at 9. Choose the final two digits of the test number.</p></fieldset>
+<option value="B">B — 2000–2099</option>
+<option value="C">C — 2000–2099</option>
+<option value="D">D — 2000–2099</option>
+<option value="E">E — 2000–2099</option>
+<option value="F">F — 2000–2099</option></select></label>
+<fieldset class="test-sex"><legend>Sex</legend><label><input id="female" type="radio" name="sex" value="female" checked> Female (even)</label><label><input id="male" type="radio" name="sex" value="male"> Male (odd)</label></fieldset>
+<label for="sequence">Individual number (900–999)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00"></span></label>
+</fieldset>
 <noscript><p>Enable JavaScript to use the generator.</p></noscript>
 </form>
-<section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading">Test identifier</h2><input id="identifier" class="identifier" type="text" readonly aria-label="Test identifier" value="" autocomplete="off" spellcheck="false"><p class="checksum-line">Check character: <output id="checksum">—</output></p><button class="button light" id="copy" type="button" disabled>Copy identifier</button><p class="test-status" id="test-status" role="status" aria-live="polite"></p><p class="test-local">Calculations run in your browser. The tool does not send or store the input or result.</p></section>
-<section class="test-decode" aria-labelledby="decode-heading"><h2 id="decode-heading">Decode an existing test identifier</h2><p>Enter an existing test identifier to populate the date of birth, century separator, individual number and sex fields.</p>
-<form id="decode-form" class="test-form" novalidate><fieldset id="decode-fields" disabled><label for="existing-identifier">Existing test identifier</label><div class="decode-controls"><input id="existing-identifier" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-describedby="decode-help"><button class="button" type="submit">Decode identifier</button></div><p id="decode-help" class="form-note">Only test identifiers whose individual number begins with 9 are accepted.</p></fieldset><p id="decode-status" class="test-status" role="status" aria-live="polite"></p></form></section>
-<section class="test-explainer"><h2>Identifier breakdown</h2><dl class="test-breakdown"><div><dt><code id="part-day">—</code><span>Day</span></dt><dd>Two digits, from 01 to 31.</dd></div>
-<div><dt><code id="part-month">—</code><span>Month</span></dt><dd>Two digits, from 01 to 12.</dd></div>
-<div><dt><code id="part-year">—</code><span>Year</span></dt><dd>The last two digits of the birth year.</dd></div>
-<div><dt><code id="part-separator">—</code><span>Century separator</span></dt><dd>Identifies the century of birth. Additional separators make more identifiers available within a century.</dd></div>
-<div><dt><code id="part-prefix">—</code><span>Test prefix</span></dt><dd>Always 9 in this generator. It uses the 900–999 test/temporary-number range, not the ordinary individual-number range.</dd></div>
-<div><dt><code id="part-sequence">—</code><span>Final two digits</span></dt><dd>Together with the test prefix they form the individual number. Its last digit is even for female and odd for male.</dd></div>
-<div><dt><code id="part-check">—</code><span>Check character</span></dt><dd>A digit or letter calculated from the six date digits and the three-digit individual number, using modulo 31.</dd></div></dl><p>The separators Y, X, W, V, U and B–F were introduced in 2023.</p><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Identifier format (Finlex; Finnish legislation)</a></section>
+<section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading"><label for="identifier">Test identifier</label></h2>
+<input id="identifier" class="identifier" type="text" disabled value="" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-describedby="identifier-help test-status">
+<p id="identifier-help" class="identifier-help">Edit or paste an existing test identifier.</p>
+<button class="button light" id="copy" type="button" disabled>Copy identifier</button>
+<p class="test-status" id="test-status" role="status" aria-live="polite"></p></section>
+<p class="test-format-link"><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Identifier format (Finlex)</a></p>
 </div></section>
 </main><footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html"><img src="assets/sensotrend-logo.svg" width="170" height="53" alt="Sensotrend"></a><p>Empowering people with their health data.</p></div>
 <nav class="footer-nav" aria-label="Footer"><a href="products.html">Products</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
 <div class="footer-contact"><strong>Sensotrend Oy</strong><br>Tampere, Finland<br><a href="mailto:info@sensotrend.com">info@sensotrend.com</a></div>
-</div><div class="footer-bottom"><span>© <span class="year">2026</span> Sensotrend Oy</span><a href="#main">Back to top</a></div></div></footer><script src="script.js"></script><script src="test-id.js?v=2"></script></body></html>
+</div><div class="footer-bottom"><span>© <span class="year">2026</span> Sensotrend Oy</span><a href="#main">Back to top</a></div></div></footer><script src="script.js"></script><script src="test-id.js?v=3"></script></body></html>

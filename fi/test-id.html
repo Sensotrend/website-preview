@@ -1,45 +1,41 @@
 <!doctype html>
-<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F2EA"><title>Testihenkilötunnusten generaattori — Sensotrend</title><meta name="description" content="Luo suomalaisen henkilötunnuksen muotoinen testitunnus selaimessa."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=test-id-2"><link rel="alternate" hreflang="en" href="../test-id.html"></head>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F2EA"><title>Testihenkilötunnusten generaattori — Sensotrend</title><meta name="description" content="Luo suomalaisen henkilötunnuksen muotoinen testitunnus selaimessa."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=test-id-3"><link rel="alternate" hreflang="en" href="../test-id.html"></head>
 <body class="utility-page test-id-page"><a href="#main" class="skip-link">Siirry sisältöön</a><header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html" aria-label="Sensotrendin etusivu"><img src="../assets/sensotrend-logo.svg" alt="Sensotrend" width="181" height="57"></a>
 
 <nav id="primary-nav" class="primary-nav" aria-label="Päävalikko"><a href="products.html">Tuotteet</a><a href="projects.html">Hankkeet</a><a href="about.html">Meistä</a><a href="contact.html">Yhteystiedot</a></nav><a class="language-switch" data-language-switch href="../test-id.html" hreflang="en" lang="en">In English</a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Avaa valikko"><span></span><span></span></button></div></header>
 <main id="main">
-<section class="section utility-heading"><div class="container"><h1>Testihenkilötunnusten generaattori.</h1><p class="intro">Luo suomalaisen henkilötunnuksen muotoinen testitunnus sovellusten ja integraatioiden kehittämiseen.</p><p class="review-notice">Käytä kuvitteellisia syntymätietoja ja tunnuksia vain testiympäristöissä. Tunnuksia ei ole myönnetty viranomaisrekisterissä, eikä niitä saa käyttää henkilön tunnistamiseen.</p></div></section>
+<section class="section utility-heading"><div class="container"><h1>Testihenkilötunnusten generaattori.</h1></div></section>
 <section class="section section-line surface"><div class="container test-layout">
 <form id="test-id-form" class="test-form" novalidate>
 <fieldset id="test-fields" disabled>
-<label for="date">Kuvitteellinen syntymäaika<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
+<label for="date">Syntymäaika<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
 <label for="separator">Välimerkki<select id="separator" name="separator" required><option value="+">+ — 1800–1899 (plusmerkki)</option>
 <option value="-" selected>- — 1900–1999 (yhdysmerkki)</option>
-<option value="Y">Y — 1900–1999 (uusi)</option>
-<option value="X">X — 1900–1999 (uusi)</option>
-<option value="W">W — 1900–1999 (uusi)</option>
-<option value="V">V — 1900–1999 (uusi)</option>
-<option value="U">U — 1900–1999 (uusi)</option>
+<option value="Y">Y — 1900–1999</option>
+<option value="X">X — 1900–1999</option>
+<option value="W">W — 1900–1999</option>
+<option value="V">V — 1900–1999</option>
+<option value="U">U — 1900–1999</option>
 <option value="A">A — 2000–2099</option>
-<option value="B">B — 2000–2099 (uusi)</option>
-<option value="C">C — 2000–2099 (uusi)</option>
-<option value="D">D — 2000–2099 (uusi)</option>
-<option value="E">E — 2000–2099 (uusi)</option>
-<option value="F">F — 2000–2099 (uusi)</option></select></label>
-<fieldset class="test-sex"><legend>Tunnuksen sukupuolitieto</legend><label><input id="female" type="radio" name="sex" value="female" checked> Nainen (parillinen)</label><label><input id="male" type="radio" name="sex" value="male"> Mies (pariton)</label></fieldset>
-<label for="sequence">Yksilönumero (9 + kaksi numeroa)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00" aria-describedby="sequence-help"></span></label>
-<p id="sequence-help" class="form-note">Ensimmäinen numero on aina 9. Kaksi viimeistä määrittävät testitunnuksen yksilönumeron.</p></fieldset>
+<option value="B">B — 2000–2099</option>
+<option value="C">C — 2000–2099</option>
+<option value="D">D — 2000–2099</option>
+<option value="E">E — 2000–2099</option>
+<option value="F">F — 2000–2099</option></select></label>
+<fieldset class="test-sex"><legend>Sukupuoli</legend><label><input id="female" type="radio" name="sex" value="female" checked> Nainen (parillinen)</label><label><input id="male" type="radio" name="sex" value="male"> Mies (pariton)</label></fieldset>
+<label for="sequence">Yksilönumero (900–999)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00"></span></label>
+</fieldset>
 <noscript><p>Generaattori tarvitsee JavaScriptin toimiakseen.</p></noscript>
 </form>
-<section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading">Testitunnus</h2><input id="identifier" class="identifier" type="text" readonly aria-label="Testitunnus" value="" autocomplete="off" spellcheck="false"><p class="checksum-line">Tarkistusmerkki: <output id="checksum">—</output></p><button class="button light" id="copy" type="button" disabled>Kopioi tunnus</button><p class="test-status" id="test-status" role="status" aria-live="polite"></p><p class="test-local">Laskenta tapahtuu selaimessasi. Tietoja ei lähetetä eikä tallenneta palveluun.</p></section>
-<section class="test-decode" aria-labelledby="decode-heading"><h2 id="decode-heading">Pura valmis testitunnus</h2><p>Syötä valmis testitunnus, niin generaattori päivittää syntymäajan, välimerkin, yksilönumeron ja sukupuolitiedon.</p>
-<form id="decode-form" class="test-form" novalidate><fieldset id="decode-fields" disabled><label for="existing-identifier">Valmis testitunnus</label><div class="decode-controls"><input id="existing-identifier" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-describedby="decode-help"><button class="button" type="submit">Pura tunnus</button></div><p id="decode-help" class="form-note">Vain testitunnukset, joiden yksilönumero alkaa numerolla 9.</p></fieldset><p id="decode-status" class="test-status" role="status" aria-live="polite"></p></form></section>
-<section class="test-explainer"><h2>Tunnuksen rakenne</h2><dl class="test-breakdown"><div><dt><code id="part-day">—</code><span>Päivä</span></dt><dd>Kaksi numeroa, 01–31.</dd></div>
-<div><dt><code id="part-month">—</code><span>Kuukausi</span></dt><dd>Kaksi numeroa, 01–12.</dd></div>
-<div><dt><code id="part-year">—</code><span>Vuosi</span></dt><dd>Syntymävuoden kaksi viimeistä numeroa.</dd></div>
-<div><dt><code id="part-separator">—</code><span>Välimerkki</span></dt><dd>Ilmaisee syntymävuosisadan. Uudet välimerkit lisäävät käytettävissä olevien tunnusten määrää.</dd></div>
-<div><dt><code id="part-prefix">—</code><span>Testitunnuksen alkumerkki</span></dt><dd>Tässä generaattorissa aina 9. Käytössä on testitunnusten ja tilapäisten tunnusten alue 900–999, ei varsinaisten henkilötunnusten yksilönumeroalue.</dd></div>
-<div><dt><code id="part-sequence">—</code><span>Kaksi viimeistä numeroa</span></dt><dd>Yhdessä alkunumeron kanssa muodostavat yksilönumeron. Viimeinen numero on naisella parillinen ja miehellä pariton.</dd></div>
-<div><dt><code id="part-check">—</code><span>Tarkistusmerkki</span></dt><dd>Numero tai kirjain, joka lasketaan syntymäajan kuudesta numerosta ja kolminumeroisesta yksilönumerosta jakojäännöksen avulla (jakaja 31).</dd></div></dl><p>Välimerkit Y, X, W, V, U ja B–F otettiin käyttöön vuonna 2023.</p><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Henkilötunnuksen määräytyminen (Finlex)</a></section>
+<section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading"><label for="identifier">Testitunnus</label></h2>
+<input id="identifier" class="identifier" type="text" disabled value="" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-describedby="identifier-help test-status">
+<p id="identifier-help" class="identifier-help">Muokkaa tunnusta tai liitä valmis testitunnus.</p>
+<button class="button light" id="copy" type="button" disabled>Kopioi tunnus</button>
+<p class="test-status" id="test-status" role="status" aria-live="polite"></p></section>
+<p class="test-format-link"><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Henkilötunnuksen määräytyminen (Finlex)</a></p>
 </div></section>
 </main><footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html"><img src="../assets/sensotrend-logo.svg" width="170" height="53" alt="Sensotrend"></a><p>Terveystiedot ihmisten hyödyksi.</p></div>
 <nav class="footer-nav" aria-label="Alatunniste"><a href="products.html">Tuotteet</a><a href="projects.html">Hankkeet</a><a href="about.html">Meistä</a><a href="contact.html">Yhteystiedot</a><a href="privacy.html">Tietosuoja</a></nav>
 <div class="footer-contact"><strong>Sensotrend Oy</strong><br>Tampere, Suomi<br><a href="mailto:info@sensotrend.com">info@sensotrend.com</a></div>
-</div><div class="footer-bottom"><span>© <span class="year">2026</span> Sensotrend Oy</span><a href="#main">Takaisin alkuun</a></div></div></footer><script src="../script.js"></script><script src="../test-id.js?v=2"></script></body></html>
+</div><div class="footer-bottom"><span>© <span class="year">2026</span> Sensotrend Oy</span><a href="#main">Takaisin alkuun</a></div></div></footer><script src="../script.js"></script><script src="../test-id.js?v=3"></script></body></html>

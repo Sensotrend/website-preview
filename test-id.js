@@ -57,16 +57,13 @@
   const get = id => document.getElementById(id);
   const fields = get('test-fields'), date = get('date'), separator = get('separator');
   const sequence = get('sequence'), male = get('male'), female = get('female');
-  const identifier = get('identifier'), check = get('checksum'), copy = get('copy'), status = get('test-status');
-  const decodeForm = get('decode-form'), decodeFields = get('decode-fields');
-  const existing = get('existing-identifier'), decodeStatus = get('decode-status');
-  const parts = [['day',0,2],['month',2,4],['year',4,6],['separator',6,7],['prefix',7,8],['sequence',8,10],['check',10,11]];
+  const identifier = get('identifier'), copy = get('copy'), status = get('test-status');
   const fi = document.documentElement.lang === 'fi';
+  let editingIdentifier = false;
   const msg = {
     invalid: fi ? 'Valitse kelvollinen päivämäärä ja syötä kaksi numeroa.' : 'Choose a valid date and enter two digits.',
     centuryDate: fi ? 'Päivämäärää ei ole valitulla vuosisadalla. Valitse toinen päivämäärä.' : 'This date does not exist in the selected century. Choose another date.',
-    decodeInvalid: fi ? 'Syötä kelvollinen 11-merkkinen testitunnus, jonka yksilönumero alkaa numerolla 9.' : 'Enter a valid 11-character test identifier with a 9-prefixed individual number.',
-    decoded: fi ? 'Testitunnuksen tiedot on siirretty generaattoriin.' : 'The test identifier has been decoded into the generator fields.',
+    decodeInvalid: fi ? 'Virheellinen testitunnus (yksilönumero 900–999).' : 'Invalid test identifier (individual number 900–999).',
     copied: fi ? 'Testitunnus kopioitu.' : 'Test identifier copied.',
     manual: fi ? 'Tunnus on valittu. Kopioi se näppäimistöllä.' : 'Identifier selected. Copy it using your keyboard.'
   };
@@ -88,14 +85,13 @@
       male.checked = Number(sequence.value) % 2 === 1;
       female.checked = !male.checked;
     }
-    identifier.value = r ? r.identifier : '';
-    check.value = r ? r.check : '—';
+    const value = r ? r.identifier : '';
+    if (identifier.value !== value) identifier.value = value;
+    identifier.removeAttribute('aria-invalid');
+    editingIdentifier = false;
     copy.disabled = !r;
     const parsed = parseDate(date.value);
     status.textContent = r ? '' : parsed && !separatorsForYear(parsed.year).includes(separator.value) ? msg.centuryDate : msg.invalid;
-    for (const [part, start, end] of parts) {
-      get('part-' + part).textContent = r ? r.identifier.slice(start, end) : '—';
-    }
   }
   form.addEventListener('submit', event => { event.preventDefault(); update(); });
   date.addEventListener('input', dateChanged);
@@ -111,24 +107,27 @@
       update();
     }
   });
-  decodeForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const decoded = decodeTestIdentifier(existing.value);
+  function identifierChanged(event) {
+    editingIdentifier = true;
+    const decoded = decodeTestIdentifier(identifier.value);
     if (!decoded) {
-      decodeStatus.textContent = msg.decodeInvalid;
-      existing.setAttribute('aria-invalid', 'true');
+      copy.disabled = true;
+      // Do not interrupt typing or overwrite incomplete/invalid input.
+      const showError = event.type === 'blur' || identifier.value.trim().length >= 11;
+      status.textContent = showError ? msg.decodeInvalid : '';
+      if (showError) identifier.setAttribute('aria-invalid', 'true');
+      else identifier.removeAttribute('aria-invalid');
       return;
     }
-    existing.removeAttribute('aria-invalid');
     date.value = decoded.date;
     separator.value = decoded.separator;
     sequence.value = decoded.sequence;
     update();
-    decodeStatus.textContent = msg.decoded;
-  });
-  existing.addEventListener('input', () => {
-    decodeStatus.textContent = '';
-    existing.removeAttribute('aria-invalid');
+  }
+  identifier.addEventListener('input', identifierChanged);
+  identifier.addEventListener('blur', () => {
+    if (!editingIdentifier) return;
+    identifierChanged({ type: 'blur' });
   });
   copy.addEventListener('click', async () => {
     if (!identifier.value || copy.disabled) return;
@@ -142,8 +141,7 @@
       status.textContent = msg.manual;
     }
   });
-  identifier.addEventListener('focus', () => identifier.select());
   fields.disabled = false;
-  decodeFields.disabled = false;
+  identifier.disabled = false;
   dateChanged();
 })();
