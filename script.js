@@ -31,30 +31,9 @@
   });
   matchMedia('(min-width: 791px)').addEventListener('change', event => {if(event.matches) closeMenu();});
 
-  // Draft-only form. The site does not store or transmit contact details.
-  document.addEventListener('submit', event => {
-    const form=event.target;
-    if(form.id!=='contact-form') return;
-    event.preventDefault();
-    const data=new FormData(form);
-    const message=String(data.get('message')||'').trim();
-    if(!message) {
-      form.elements.message.setCustomValidity(fi()?'Kirjoita viesti.':'Please enter a message.');
-      form.elements.message.reportValidity();return;
-    }
-    const name=String(data.get('name')||'').trim();
-    const email=String(data.get('email')||'').trim();
-    const details=[name?(fi()?'Nimi: ':'Name: ')+name:'',email?(fi()?'Vastausosoite: ':'Reply email: ')+email:''].filter(Boolean).join('\n');
-    const body=message+(details?'\n\n'+details:'');
-    location.href='mailto:info@sensotrend.com?subject='+encodeURIComponent(fi()?'Viesti Sensotrendille':'Message to Sensotrend')+'&body='+encodeURIComponent(body);
-  });
-  document.addEventListener('input',event=> {
-    if(event.target.matches('#contact-form textarea'))event.target.setCustomValidity('');
-  });
   function initialise() {
     closeMenu();
     document.querySelectorAll('.year').forEach(el => {el.textContent = new Date().getFullYear();});
-    document.querySelectorAll('#contact-form input,#contact-form textarea,#contact-form button').forEach(el=>{el.disabled=false;});
   }
   document.addEventListener('website:render',initialise);
   initialise();

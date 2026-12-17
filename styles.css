@@ -27,7 +27,6 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.10;letter-spacing:-.043em;f
 
 /* V6: storytelling, quiet navigation and editorial content rather than conversion. */
 .primary-nav{gap:36px}
-.primary-nav a[href="#contact"]{font-weight:400;color:var(--blue)}
 .secondary-link{font-weight:400}
 .site-footer{border-top:1px solid var(--line);scroll-margin-top:96px}
 .home-product-list{list-style:none;padding:0;margin:29px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 25px}
@@ -104,7 +103,6 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.10;letter-spacing:-.043em;f
 .home-product-heading a{color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .home-product-heading span{font-size:.85em;margin-left:.25em}
 .home-product-list{margin-top:15px}
-.primary-nav a[href="contact.html"],.primary-nav a[href="#contact"]{font-weight:400;color:var(--blue)}
 .footer-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr) minmax(0,1fr);gap:38px}
 .footer-brand p{max-width:none;line-height:1.55}
 .eu-section{background:#102e57;color:var(--paper)}
@@ -116,33 +114,18 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.10;letter-spacing:-.043em;f
 .eu-section .earlier-grid a:hover,.eu-section a:hover{color:var(--lime)}
 .standards-reference{margin-top:22px}
 p.trademark-note{font-size:13px;line-height:1.5;color:var(--muted);max-width:560px}
-.contact-section{min-height:580px}
-.contact-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(48px,7vw,100px);align-items:start}
 .contact-copy .intro{margin-top:22px}
 .contact-email{display:inline-block;font-size:clamp(1.12rem,2.4vw,1.7rem);font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;margin-top:14px}
 .contact-address{margin-top:24px}
-.contact-form{border-top:1px solid var(--line);padding-top:27px}
-.contact-form h2{font-size:clamp(1.65rem,2.7vw,2.35rem);margin-bottom:14px}
-.contact-form .form-note{font-size:15px;line-height:1.55;margin-bottom:20px}
-.form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 16px}
-.form-fields label{font-size:15px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
-.form-fields label span{font-weight:400;color:var(--muted);display:inline}
-.form-fields .form-wide{grid-column:1/-1}
-.form-fields input,.form-fields textarea{width:100%;font:400 17px/1.5 var(--body);color:var(--ink);background:var(--light);border:1px solid #8799ad;border-radius:4px;padding:11px 12px}
-.form-fields textarea{resize:vertical;min-height:125px}
-.form-fields input:focus-visible,.form-fields textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.contact-form .button{cursor:pointer}
 @media(min-width:1051px){.footer-brand p{white-space:nowrap}}
 @media(max-width:1050px){.footer-grid{gap:26px;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr)}}
-@media(max-width:790px){.footer-grid,.contact-grid{grid-template-columns:1fr;gap:32px}.contact-section{min-height:0}.eu-section .eu-intro{margin-bottom:0}.contact-form{padding-top:24px}}
-@media(max-width:480px){.form-fields{grid-template-columns:1fr;gap:14px}.footer-brand p{font-size:15px}}
+@media(max-width:790px){.footer-grid{grid-template-columns:1fr;gap:32px}.eu-section .eu-intro{margin-bottom:0}}
+@media(max-width:480px){.footer-brand p{font-size:15px}}
 
-.form-fields .field-label{font-weight:700;color:var(--ink)}.form-fields small{font-weight:400;color:var(--muted);font-size:13px}
 
 /* V10 — bilingual navigation and editorial typesetting for Finnish. */
 .nav-wrap{gap:26px}
 .primary-nav{margin-left:auto}
-.primary-nav a:last-child{font-weight:400;color:var(--blue)}
 .language-switch{display:inline-block;flex-shrink:0;font:700 14px/1.5 var(--body);color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:8px 0 8px 22px;border-left:1px solid var(--line);white-space:nowrap}
 .language-switch:hover{color:var(--ink)}
 html[lang="fi"] h1,html[lang="fi"] h2,html[lang="fi"] h3{hyphens:auto;overflow-wrap:break-word}
@@ -150,13 +133,12 @@ html[lang="fi"] .home .hero h1{font-size:clamp(3.35rem,5.25vw,5.65rem)}
 html[lang="fi"] .hero-sub h1{font-size:clamp(2.85rem,4.35vw,4.7rem)}
 html[lang="fi"] .home .editorial-split h2{font-size:clamp(2.25rem,3.55vw,3.7rem)}
 html[lang="fi"] .product-grid h3{overflow-wrap:break-word}
-html[lang="fi"] .form-fields .field-label{overflow-wrap:anywhere}
 @media(min-width:791px) and (max-width:1050px){.nav-wrap{gap:16px}.primary-nav{gap:20px}.language-switch{padding-left:15px}}
 @media(max-width:790px){.nav-wrap{gap:14px}.primary-nav{margin:0}.language-switch{margin-left:auto;border:0;padding:8px 0;font-size:14px}.menu-toggle{flex:0 0 46px}.brand img{width:148px}html[lang="fi"] .home .hero h1{font-size:clamp(2.85rem,9.3vw,4.65rem)}html[lang="fi"] .hero-sub h1{font-size:clamp(2.55rem,7.4vw,4.15rem)}}
 @media(max-width:360px){.nav-wrap{gap:10px}.brand img{width:132px}.language-switch{font-size:13px}html[lang="fi"] .home .hero h1{font-size:2.55rem}html[lang="fi"] .hero-sub h1{font-size:2.3rem}}
 /* Long Finnish compounds must not determine a grid column's minimum width. */
 html[lang="fi"] :is(h1,h2,h3,h4){overflow-wrap:anywhere}
-html[lang="fi"] :is(.hero-grid,.editorial-split,.preamble,.story,.story-follow,.section-head,.project-grid,.product-grid,.earlier-grid,.experience-grid,.contact-grid) > *{min-width:0}
+html[lang="fi"] :is(.hero-grid,.editorial-split,.preamble,.story,.story-follow,.section-head,.project-grid,.product-grid,.earlier-grid,.experience-grid) > *{min-width:0}
 html[lang="fi"] .closing-vision .container > *{min-width:0}
 
 /* Editorial utility pages — privacy notice and test data generator. */
