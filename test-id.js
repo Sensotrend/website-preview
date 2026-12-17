@@ -39,12 +39,13 @@
   }
   function decodeTestIdentifier(value) {
     const normalized = value.trim().toUpperCase();
-    const m = /^(\d{2})(\d{2})(\d{2})([+\-YXWVUABCDEF])9(\d{2})([0-9A-Z])$/.exec(normalized);
+    // The check character is derived, never required for editing the test identifier.
+    const m = /^(\d{2})(\d{2})(\d{2})([+\-YXWVUABCDEF])9(\d{2})\S?$/.exec(normalized);
     if (!m) return null;
     const [, dd, mm, yy, separator, sequence] = m;
     const date = String(centuryForSeparator(separator) + Number(yy)) + '-' + mm + '-' + dd;
     const result = testIdentifier(date, separator, sequence);
-    if (!result || result.identifier !== normalized) return null;
+    if (!result) return null;
     return { date, separator, sequence, sex: Number(sequence) % 2 ? 'male' : 'female', ...result };
   }
   // Expose pure calculations to the dependency-free Node regression tests only.
@@ -109,7 +110,15 @@
   });
   function identifierChanged(event) {
     editingIdentifier = true;
-    const decoded = decodeTestIdentifier(identifier.value);
+    const raw = identifier.value;
+    const trimmed = raw.trim();
+    const start = identifier.selectionStart, end = identifier.selectionEnd;
+    // A deletion within an 11-character identifier may temporarily leave ten
+    // characters. Let the user insert a replacement without appending a check
+    // character midway through that edit.
+    const midEdit = event.type === 'input' && trimmed.length === 10
+      && typeof start === 'number' && start < raw.trimEnd().length;
+    const decoded = midEdit ? null : decodeTestIdentifier(raw);
     if (!decoded) {
       copy.disabled = true;
       // Do not interrupt typing or overwrite incomplete/invalid input.
@@ -123,6 +132,18 @@
     separator.value = decoded.separator;
     sequence.value = decoded.sequence;
     update();
+    // Updating an input's value normally moves its caret to the end. Preserve
+    // the editing position, or select an automatically appended check character
+    // so the next typed character replaces it rather than making a 12-char ID.
+    if (event.type === 'input' && raw !== identifier.value && typeof start === 'number' && typeof end === 'number') {
+      if (trimmed.length === 10 && start >= raw.trimEnd().length) {
+        identifier.setSelectionRange(10,11);
+      } else {
+        const leading = raw.length - raw.trimStart().length;
+        const clamp = pos => Math.max(0, Math.min(identifier.value.length, pos - leading));
+        identifier.setSelectionRange(clamp(start),clamp(end));
+      }
+    }
   }
   identifier.addEventListener('input', identifierChanged);
   identifier.addEventListener('blur', () => {
