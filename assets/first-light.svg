@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+<title id="title">First light — a luminous opening in a quiet blue landscape</title>
+<defs>
+ <linearGradient id="paper" x2="95%" y2="100%"><stop stop-color="#f8f6f1"/><stop offset="1" stop-color="#eae8df"/></linearGradient>
+ <radialGradient id="sky" cx="70%" cy="75%" r="80%"><stop stop-color="#f4eee1"/><stop offset=".45" stop-color="#b9d1de"/><stop offset="1" stop-color="#4388bb"/></radialGradient>
+ <linearGradient id="water" x1="25%" y1="0%" x2="80%" y2="100%"><stop stop-color="#dce8e7"/><stop offset=".25" stop-color="#8cb8d1"/><stop offset=".68" stop-color="#3278a4"/><stop offset="1" stop-color="#133d65"/></linearGradient>
+ <linearGradient id="deep" x2="70%" y2="100%"><stop stop-color="#629ac4"/><stop offset=".54" stop-color="#124c76"/><stop offset="1" stop-color="#082f50"/></linearGradient>
+ <radialGradient id="sun" cx="28%" cy="22%" r="86%"><stop stop-color="#ecf8ae"/><stop offset=".44" stop-color="#d9ee67"/><stop offset="1" stop-color="#aac43c"/></radialGradient>
+ <linearGradient id="glass" x2="70%" y2="100%"><stop stop-color="#e3eef1" stop-opacity=".85"/><stop offset="1" stop-color="#5797c4" stop-opacity=".25"/></linearGradient>
+ <clipPath id="window"><circle cx="414" cy="410" r="528"/></clipPath>
+ <filter id="far"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="near"><feGaussianBlur stdDeviation="3.5"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#paper)"/>
+<circle cx="414" cy="410" r="543" fill="url(#deep)"/>
+<g clip-path="url(#window)">
+ <rect width="1200" height="800" fill="url(#sky)"/>
+ <rect y="428" width="1200" height="372" fill="url(#water)"/>
+ <g filter="url(#far)">
+   <path d="M-40 428 Q112 421 202 402 T389 393 Q508 403 580 414 T795 420 T1240 425 V451 H-40Z" fill="#426e8c" opacity=".40"/>
+   <path d="M-40 433 Q94 423 176 414 Q299 397 401 409 Q517 424 600 428 Q746 430 850 415 L1240 431 V441 H-40Z" fill="#123d59"/>
+   <path d="M-40 447 Q178 448 280 469 Q400 479 493 456 T770 446 T1240 449 L1240 469 Q782 471 620 477 Q430 492 287 488 Q167 472 -40 467Z" fill="#214d69" opacity=".47"/>
+   <path d="M460 458 Q610 436 820 452 L935 474 Q690 464 468 481Z" fill="#f3eddb" opacity=".85"/>
+ </g>
+ <path d="M0 484 Q195 475 374 488 T806 492" stroke="#ecf1ee" stroke-width="2.5" opacity=".36" fill="none" filter="url(#near)"/>
+ <ellipse cx="743" cy="496" rx="220" ry="17" fill="#dbe9df" opacity=".45" filter="url(#glow)"/>
+ <path d="M0 645 Q240 602 380 639 T890 619 L1150 652 V800 H0Z" fill="#144d77" opacity=".13" filter="url(#far)"/>
+</g>
+<circle cx="-86" cy="-37" r="288" fill="url(#glass)" opacity=".40"/>
+<circle cx="870" cy="711" r="264" fill="url(#glass)" opacity=".20"/>
+<circle cx="899" cy="345" r="225" fill="url(#sun)" opacity=".44" style="mix-blend-mode:multiply"/>
+<circle cx="899" cy="345" r="225" fill="#d4ec55" opacity=".08"/>
+<circle cx="453" cy="272" r="625" stroke="#175a91" stroke-width="1.8" opacity=".20" fill="none"/>
+<path d="M759 522 Q875 550 977 478" fill="none" stroke="#fbf8e9" stroke-width="2" opacity=".72"/>
+</svg>

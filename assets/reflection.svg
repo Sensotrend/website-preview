@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780">
+<title>Reflection – an atmosphere of possibility</title>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#4f89b5"/><stop offset=".68" stop-color="#b6d2df"/><stop offset="1" stop-color="#e9e9d8"/></linearGradient>
+ <linearGradient id="water" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#d5e0dc"/><stop offset=".36" stop-color="#7ca9c3"/><stop offset="1" stop-color="#245b86"/></linearGradient>
+ <linearGradient id="deep" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#377fbc"/><stop offset="1" stop-color="#17458d"/></linearGradient>
+ <linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d4ec55" stop-opacity="0"/><stop offset=".23" stop-color="#d4ec55"/><stop offset=".76" stop-color="#e2ec88"/><stop offset="1" stop-color="#d4ec55" stop-opacity="0"/></linearGradient>
+ <clipPath id="window"><circle cx="456" cy="377" r="330"/></clipPath>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="mist"><feGaussianBlur stdDeviation="19"/></filter>
+</defs>
+<!-- A strong signature ring, with an independent, overlapping landscape lens. -->
+<circle cx="385" cy="390" r="330" fill="none" stroke="url(#deep)" stroke-width="104.21"/>
+<g clip-path="url(#window)">
+ <rect x="0" width="1040" height="371" fill="url(#sky)"/>
+ <rect x="0" y="371" width="1040" height="409" fill="url(#water)"/>
+ <path d="M25 374Q146 363 219 369Q298 337 370 357Q485 362 539 350Q624 366 778 368L1040 382H15Z" fill="#18486b" opacity=".88" filter="url(#soft)"/>
+ <path d="M15 389Q150 383 241 392Q349 417 456 391Q610 386 792 390 L800 405Q580 412 429 419Q317 441 180 410L15 411Z" fill="#18486b" opacity=".3" filter="url(#mist)"/>
+ <path d="M0 384Q260 373 490 385T800 388" fill="none" stroke="#f1f0dc" stroke-opacity=".85" stroke-width="8" filter="url(#soft)"/>
+ <path d="M105 440Q299 428 496 443T792 442" fill="none" stroke="#e1e9e4" stroke-opacity=".5" stroke-width="3" filter="url(#soft)"/>
+</g>
+<circle cx="456" cy="377" r="330" fill="none" stroke="#17458d" stroke-width="1.8"/>
+<circle cx="688" cy="253" r="146" fill="#a9c9e6" fill-opacity=".4"/>
+<circle cx="739" cy="590" r="182" fill="#a9c9e6" fill-opacity=".2"/>
+<circle cx="891" cy="407" r="159" fill="#17458d" fill-opacity=".08"/>
+<circle cx="429" cy="348" r="411" fill="none" stroke="#17458d" stroke-width="1.5" opacity=".62"/>
+<path d="M585 386Q734 373 850 391" fill="none" stroke="url(#light)" stroke-width="4" stroke-linecap="round"/>
+</svg>

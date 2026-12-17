@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780"><title>Information coming into focus</title><defs>
+<linearGradient id="ring" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#4F88BC"/><stop offset=".46" stop-color="#225D9E"/><stop offset="1" stop-color="#17458D"/></linearGradient>
+<radialGradient id="lens" cx="34%" cy="24%" r="80%"><stop stop-color="#EFF4E9" stop-opacity=".96"/><stop offset=".45" stop-color="#B5D3DF" stop-opacity=".72"/><stop offset="1" stop-color="#4786B5" stop-opacity=".38"/></radialGradient>
+<radialGradient id="veil"><stop stop-color="#A9C9E6" stop-opacity=".30"/><stop offset="1" stop-color="#A9C9E6" stop-opacity="0"/></radialGradient>
+<linearGradient id="flow" x1="0%" y1="45%" x2="100%" y2="18%"><stop stop-color="#17458D" stop-opacity=".05"/><stop offset=".23" stop-color="#4D81A7" stop-opacity=".55"/><stop offset=".60" stop-color="#17458D"/><stop offset="1" stop-color="#17458D" stop-opacity=".24"/></linearGradient>
+<linearGradient id="energy" x1="0%" y1="50%" x2="100%" y2="10%"><stop stop-color="#D4EC55" stop-opacity="0"/><stop offset=".22" stop-color="#D4EC55"/><stop offset=".8" stop-color="#C3DD4B"/><stop offset="1" stop-color="#D4EC55" stop-opacity=".1"/></linearGradient>
+<clipPath id="window"><circle cx="542" cy="354" r="269"/></clipPath>
+<radialGradient id="glint" cx="28%" cy="21%" r="78%"><stop stop-color="#E9F1EE"/><stop offset=".49" stop-color="#8DB8D4"/><stop offset="1" stop-color="#17458D"/></radialGradient>
+</defs><circle cx="519" cy="370" r="367" fill="url(#veil)"/>
+<circle cx="460" cy="385" r="345" fill="none" stroke="#17458D" stroke-width="1.5" stroke-opacity=".33"/>
+<circle cx="465" cy="382" r="253.3" fill="none" stroke="url(#ring)" stroke-width="80"/>
+<circle cx="542" cy="354" r="269" fill="url(#lens)" stroke="#17458D" stroke-width="1.7" stroke-opacity=".73"/>
+<circle cx="743" cy="292" r="131" fill="#A9C9E6" fill-opacity=".12" stroke="#17458D" stroke-width="1.2" stroke-opacity=".23"/>
+<circle cx="677" cy="527" r="176" fill="#A9C9E6" fill-opacity=".14" stroke="#17458D" stroke-width="1.1" stroke-opacity=".17"/>
+<path d="M55 580 C 175 535 295 325 435 411 S 653 276 748 203 Q 836 161 980 170" stroke="url(#flow)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M78 511 C 183 466 295 342 435 399 S 653 307 748 234 Q 836 192 980 201" stroke="url(#flow)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M101 445 C 191 400 295 359 435 387 S 653 338 748 265 Q 836 223 980 232" stroke="url(#flow)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M124 357 C 199 312 295 376 435 375 S 653 369 748 296 Q 836 254 980 263" stroke="url(#flow)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M147 279 C 207 234 295 393 435 363 S 653 400 748 327 Q 836 285 980 294" stroke="url(#flow)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M170 199 C 215 154 295 410 435 351 S 653 431 748 358 Q 836 316 980 325" stroke="url(#flow)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M335 480 C432 493 461 380 547 357 S690 280 780 242" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.28" clip-path="url(#window)"/>
+<path d="M335 493 C432 503 461 395 547 369 S690 291 780 252" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.30500000000000005" clip-path="url(#window)"/>
+<path d="M335 506 C432 513 461 410 547 381 S690 302 780 262" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.33" clip-path="url(#window)"/>
+<path d="M335 519 C432 523 461 425 547 393 S690 313 780 272" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.35500000000000004" clip-path="url(#window)"/>
+<path d="M335 532 C432 533 461 440 547 405 S690 324 780 282" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.38" clip-path="url(#window)"/>
+<path d="M335 545 C432 543 461 455 547 417 S690 335 780 292" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.405" clip-path="url(#window)"/>
+<path d="M335 558 C432 553 461 470 547 429 S690 346 780 302" fill="none" stroke="#17458D" stroke-width="1" stroke-opacity="0.43000000000000005" clip-path="url(#window)"/>
+<path d="M137 529 C282 457 365 467 477 394 S664 313 754 243 Q835 191 967 188" fill="none" stroke="url(#energy)" stroke-width="5.2" stroke-linecap="round"/>
+<circle cx="97" cy="579" r="8" fill="url(#glint)" opacity="0.5"/>
+<circle cx="132" cy="510" r="6" fill="url(#glint)" opacity="0.45"/>
+<circle cx="151" cy="283" r="15" fill="url(#glint)" opacity="0.31"/>
+<circle cx="179" cy="202" r="7" fill="url(#glint)" opacity="0.35"/>
+<circle cx="216" cy="398" r="19" fill="url(#glint)" opacity="0.49"/>
+<circle cx="274" cy="478" r="12" fill="url(#glint)" opacity="0.51"/>
+<circle cx="330" cy="428" r="12" fill="url(#glint)" opacity="0.64"/>
+<circle cx="483" cy="393" r="14" fill="url(#glint)" opacity="0.8"/>
+<circle cx="617" cy="317" r="10" fill="url(#glint)" opacity="0.72"/>
+<circle cx="760" cy="242" r="14" fill="url(#glint)" opacity="0.9"/>
+<circle cx="879" cy="195" r="5" fill="url(#glint)" opacity="0.64"/>
+<circle cx="542" cy="354" r="269" fill="none" stroke="#17458D" stroke-width="1.5" stroke-opacity=".6"/></svg>

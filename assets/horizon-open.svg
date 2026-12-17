@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+<title id="title">Open horizon — layered blue arcs and a new opening</title>
+<defs>
+ <linearGradient id="bg" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#0e365c"/><stop offset=".52" stop-color="#275a7b"/><stop offset="1" stop-color="#8db8ce"/></linearGradient>
+ <radialGradient id="dawn" cx="58%" cy="38%" r="80%"><stop stop-color="#f3f1df"/><stop offset=".35" stop-color="#c5dae0"/><stop offset=".75" stop-color="#74a8c6"/><stop offset="1" stop-color="#285779"/></radialGradient>
+ <linearGradient id="island" x1="5%" y1="0%" x2="95%" y2="100%"><stop stop-color="#a5c9da"/><stop offset=".6" stop-color="#416e8b"/><stop offset="1" stop-color="#123a5e"/></linearGradient>
+ <linearGradient id="arc" x1="5%" y1="0%" x2="100%" y2="90%"><stop stop-color="#dbe8ed"/><stop offset=".38" stop-color="#92b9d0"/><stop offset=".78" stop-color="#356b91"/><stop offset="1" stop-color="#193d62"/></linearGradient>
+ <radialGradient id="lime" cx="30%" cy="25%" r="85%"><stop stop-color="#eff9a2"/><stop offset=".55" stop-color="#d5ec55"/><stop offset="1" stop-color="#9ebb3d"/></radialGradient>
+ <linearGradient id="mist" x2="15%" y2="100%"><stop stop-color="#dce9e8" stop-opacity=".76"/><stop offset="1" stop-color="#95bdcf" stop-opacity=".04"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="haze"><feGaussianBlur stdDeviation="30"/></filter>
+ <clipPath id="lens"><circle cx="723" cy="384" r="471"/></clipPath>
+<radialGradient id="openEdge" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(600.0 400.0) scale(732.0 496.0)"><stop offset="0" stop-color="#fff"/><stop offset="0.68" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="openEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="1200.0" height="800.0"><rect width="1200.0" height="800.0" fill="url(#openEdge)"/></mask><linearGradient id="verticalFade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="horizontalFade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="verticalEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="1200.0" height="800.0"><rect width="1200.0" height="800.0" fill="url(#verticalFade)"/></mask><mask id="horizontalEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="1200.0" height="800.0"><rect width="1200.0" height="800.0" fill="url(#horizontalFade)"/></mask></defs><g mask="url(#verticalEdges)"><g mask="url(#horizontalEdges)"><g mask="url(#openEdges)">
+
+<g clip-path="url(#lens)">
+ <rect width="1200" height="800" fill="url(#dawn)"/>
+ <g filter="url(#blur)">
+  <path d="M-30 464 Q210 350 420 394 T746 442 Q960 455 1230 367 V815H-30Z" fill="#487996" opacity=".75"/>
+  <path d="M-30 527 Q170 490 410 454 T795 472 Q990 512 1230 442 V815H-30Z" fill="#244f70" opacity=".84"/>
+  <path d="M-30 553 Q210 527 410 552 T790 555 Q1000 536 1230 553 V586 Q1010 566 790 585 T410 581 Q220 549 -30 590Z" fill="#d7e5e5" opacity=".52"/>
+ </g>
+ <ellipse cx="717" cy="525" rx="500" ry="29" fill="#e1eae5" opacity=".58" filter="url(#haze)"/>
+</g>
+<circle cx="723" cy="384" r="471" fill="none" stroke="url(#arc)" stroke-width="18" opacity=".73"/>
+<path d="M-180 800 A610 610 0 0 1 800 655 Q1005 840 1300 770 V800Z" fill="url(#island)" opacity=".96"/>
+<path d="M-100 800 A505 505 0 0 1 640 753 L730 850H-100Z" fill="#123856" opacity=".75"/>
+<circle cx="1186" cy="787" r="386" fill="url(#mist)" opacity=".87"/>
+<circle cx="1036" cy="294" r="144" fill="url(#lime)" opacity=".95"/>
+<circle cx="1036" cy="294" r="144" fill="#d4ec55" opacity=".09"/>
+<circle cx="663" cy="252" r="550" stroke="#e5eded" stroke-width="1.7" opacity=".72" fill="none"/>
+<path d="M947 409 C981 431 1019 443 1043 438" stroke="#fff9de" stroke-width="1.7" fill="none" opacity=".78"/>
+</g></g></g></svg>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F2EA"><title>Finnish test ID generator — Sensotrend</title><meta name="description" content="A client-side tool for generating Finnish personal identity code–formatted test identifiers."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="alternate" hreflang="fi" href="fi/test-id.html"></head>
+<body class="utility-page test-id-page"><a href="#main" class="skip-link">Skip to content</a><header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="Sensotrend home"><img src="assets/sensotrend-logo.svg" alt="Sensotrend" width="181" height="57"></a>
+
+<nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="products.html">Products</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="language-switch" data-language-switch href="fi/test-id.html" hreflang="fi" lang="fi">Suomeksi</a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button></div></header>
+<main id="main">
+<section class="section utility-heading"><div class="container"><h1>Finnish test ID generator.</h1><p class="intro">Generate a Finnish personal identity code–formatted test identifier for software and integration development.</p><p class="review-notice">Use fictional birth dates and identifiers only in test environments. The generator does not issue official identity codes; never use its output to identify a real person.</p></div></section>
+<section class="section section-line surface"><div class="container test-layout">
+<form id="test-id-form" class="test-form" novalidate>
+<fieldset id="test-fields" disabled>
+<label for="date">Fictional date of birth<input id="date" name="date" type="date" min="1800-01-01" max="2099-12-31" required value="1990-01-01"></label>
+<label for="separator">Century separator<select id="separator" name="separator" required><option value="-">-</option></select></label>
+<fieldset class="test-sex"><legend>Sex encoded in the identifier</legend><label><input id="female" type="radio" name="sex" value="female" checked> Female (even)</label><label><input id="male" type="radio" name="sex" value="male"> Male (odd)</label></fieldset>
+<label for="sequence">Individual number (9 + two digits)<span class="test-number"><span aria-hidden="true">9</span><input id="sequence" name="sequence" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required value="00" aria-describedby="sequence-help"></span></label>
+<p id="sequence-help" class="form-note">The first digit is fixed at 9. Choose the final two digits of the test number.</p></fieldset>
+<noscript><p>Enable JavaScript to use the generator.</p></noscript>
+</form>
+<section class="test-result" aria-labelledby="result-heading"><h2 id="result-heading">Test identifier</h2><input id="identifier" class="identifier" type="text" readonly aria-label="Test identifier" value="" autocomplete="off" spellcheck="false"><p class="checksum-line">Check character: <output id="checksum">—</output></p><button class="button light" id="copy" type="button" disabled>Copy identifier</button><p class="test-status" id="test-status" role="status" aria-live="polite"></p><p class="test-local">Calculations run in your browser. The tool does not send or store the input or result.</p></section>
+<div class="test-explainer"><h2>Identifier format</h2><p>The format consists of a date, a century separator, a three-digit individual number and a check character. The check character is calculated automatically. The tool also supports the additional separators introduced in 2023.</p><a class="link" href="https://www.finlex.fi/fi/lainsaadanto/2010/128">Identifier format (Finlex; Finnish legislation)</a></div>
+</div></section>
+</main><footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html"><img src="assets/sensotrend-logo.svg" width="170" height="53" alt="Sensotrend"></a><p>Empowering people with their health data.</p></div>
+<nav class="footer-nav" aria-label="Footer"><a href="products.html">Products</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<div class="footer-contact"><strong>Sensotrend Oy</strong><br>Tampere, Finland<br><a href="mailto:info@sensotrend.com">info@sensotrend.com</a></div>
+</div><div class="footer-bottom"><span>© <span class="year">2026</span> Sensotrend Oy</span><a href="#main">Back to top</a></div></div></footer><script src="script.js"></script><script src="test-id.js"></script></body></html>

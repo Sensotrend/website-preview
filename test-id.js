@@ -1,0 +1,99 @@
+// Test identifiers only. No persistence, network calls or real-identity validation.
+(() => {
+  'use strict';
+  const characters = '0123456789ABCDEFHJKLMNPRSTUVWXY';
+  const separatorsForYear = year => year >= 1800 && year < 1900 ? ['+']
+    : year >= 1900 && year < 2000 ? ['-', 'Y', 'X', 'W', 'V', 'U']
+    : year >= 2000 && year < 2100 ? ['A', 'B', 'C', 'D', 'E', 'F'] : [];
+  function parseDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) return null;
+    const [, fullYear, mm, dd] = m;
+    const y = Number(fullYear), month = Number(mm), day = Number(dd);
+    if (!separatorsForYear(y).length || month < 1 || month > 12) return null;
+    const leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (day < 1 || day > days[month - 1]) return null;
+    return { year: y, digits: dd + mm + fullYear.slice(2) };
+  }
+  function testIdentifier(date, separator, sequence) {
+    const parsed = parseDate(date);
+    if (!parsed || !separatorsForYear(parsed.year).includes(separator) || !/^\d{2}$/.test(sequence)) return null;
+    const number = '9' + sequence; // Fixed test/temporary-number range, never ordinary identifiers.
+    const check = characters[Number(parsed.digits + number) % 31];
+    return { identifier: parsed.digits + separator + number + check, check };
+  }
+  function withSex(sequence, sex) {
+    if (!/^\d{2}$/.test(sequence) || !['female', 'male'].includes(sex)) return sequence;
+    const n = Number(sequence);
+    return String(n - n % 2 + (sex === 'male' ? 1 : 0)).padStart(2, '0');
+  }
+  // Expose pure calculations to the dependency-free Node regression tests only.
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { separatorsForYear, parseDate, testIdentifier, withSex };
+    return;
+  }
+  const form = document.getElementById('test-id-form');
+  if (!form) return;
+  const get = id => document.getElementById(id);
+  const fields = get('test-fields'), date = get('date'), separator = get('separator');
+  const sequence = get('sequence'), male = get('male'), female = get('female');
+  const identifier = get('identifier'), check = get('checksum'), copy = get('copy'), status = get('test-status');
+  const fi = document.documentElement.lang === 'fi';
+  const msg = {
+    invalid: fi ? 'Valitse kelvollinen päivämäärä ja syötä kaksi numeroa.' : 'Choose a valid date and enter two digits.',
+    copied: fi ? 'Testitunnus kopioitu.' : 'Test identifier copied.',
+    manual: fi ? 'Tunnus on valittu. Kopioi se näppäimistöllä.' : 'Identifier selected. Copy it using your keyboard.'
+  };
+  function updateOptions() {
+    const parsed = parseDate(date.value);
+    const options = parsed ? separatorsForYear(parsed.year) : [];
+    const currentOptions = Array.from(separator.options, option => option.value);
+    if (currentOptions.join() !== options.join()) {
+      const current = separator.value;
+      separator.replaceChildren(...options.map(value => new Option(value, value)));
+      if (options.includes(current)) separator.value = current;
+    }
+  }
+  function update() {
+    updateOptions();
+    const r = testIdentifier(date.value, separator.value, sequence.value);
+    if (/^\d{2}$/.test(sequence.value)) {
+      male.checked = Number(sequence.value) % 2 === 1;
+      female.checked = !male.checked;
+    }
+    identifier.value = r ? r.identifier : '';
+    check.value = r ? r.check : '—';
+    copy.disabled = !r;
+    status.textContent = r ? '' : msg.invalid;
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); update(); });
+  date.addEventListener('input', update);
+  separator.addEventListener('change', update);
+  sequence.addEventListener('input', update);
+  sequence.addEventListener('blur', () => {
+    if (/^\d$/.test(sequence.value)) sequence.value = sequence.value.padStart(2, '0');
+    update();
+  });
+  form.addEventListener('change', event => {
+    if (event.target.name === 'sex' && event.target.checked) {
+      sequence.value = withSex(sequence.value, event.target.value);
+      update();
+    }
+  });
+  copy.addEventListener('click', async () => {
+    if (!identifier.value || copy.disabled) return;
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(identifier.value);
+      status.textContent = msg.copied;
+    } catch {
+      identifier.focus();
+      identifier.select();
+      status.textContent = msg.manual;
+    }
+  });
+  identifier.addEventListener('focus', () => identifier.select());
+  fields.disabled = false;
+  update();
+})();

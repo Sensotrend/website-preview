@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780"><title>A personal origin</title>
+<desc>A circular head above an open shoulder line, with a quiet landscape and traces of light.</desc>
+<defs>
+ <linearGradient id="ring" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#518BBA"/><stop offset=".52" stop-color="#2871AC"/><stop offset="1" stop-color="#17458D"/></linearGradient>
+ <radialGradient id="glass" cx="30%" cy="23%" r="81%"><stop stop-color="#F5F2EA" stop-opacity=".9"/><stop offset=".50" stop-color="#A9C9E6" stop-opacity=".46"/><stop offset="1" stop-color="#17458D" stop-opacity=".13"/></radialGradient>
+ <linearGradient id="shoulders" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#7CA8C4" stop-opacity=".5"/><stop offset=".65" stop-color="#A9C9E6" stop-opacity=".18"/><stop offset="1" stop-color="#A9C9E6" stop-opacity="0"/></linearGradient>
+ <linearGradient id="outline"><stop stop-color="#17458D" stop-opacity="0"/><stop offset=".23" stop-color="#17458D" stop-opacity=".78"/><stop offset=".77" stop-color="#17458D" stop-opacity=".78"/><stop offset="1" stop-color="#17458D" stop-opacity="0"/></linearGradient>
+ <linearGradient id="energy"><stop stop-color="#D4EC55" stop-opacity="0"/><stop offset=".35" stop-color="#D4EC55"/><stop offset=".75" stop-color="#D4EC55"/><stop offset="1" stop-color="#D4EC55" stop-opacity="0"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#A9C9E6" stop-opacity=".22"/><stop offset="1" stop-color="#A9C9E6" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="518" cy="375" rx="481" ry="338" fill="url(#haze)"/>
+<circle cx="529" cy="235" r="105" fill="url(#glass)" stroke="url(#ring)" stroke-width="33.1"/>
+<circle cx="529" cy="235" r="178" fill="none" stroke="#17458D" stroke-opacity=".19" stroke-width="1.5"/>
+<path d="M114 608 C206 548 222 434 333 405 Q419 381 478 376 Q529 391 580 376 Q642 381 721 405 C833 434 851 548 944 608 L944 671 L114 671Z" fill="url(#shoulders)"/>
+<path d="M114 608 C206 548 222 434 333 405 Q419 381 478 376 Q529 391 580 376 Q642 381 721 405 C833 434 851 548 944 608" fill="none" stroke="url(#outline)" stroke-width="1.5"/>
+<path d="M49 563 Q205 526 305 557 T584 530 T991 522" fill="none" stroke="#17458D" stroke-opacity=".17" stroke-width="1.5"/>
+<path d="M49 592 Q205 555 305 586 T584 559 T991 551" fill="none" stroke="#17458D" stroke-opacity=".13" stroke-width="1.5"/>
+<path d="M90 525 C275 472 336 533 476 491 Q529 475 596 499 T937 419" fill="none" stroke="url(#energy)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="337" cy="445" r="74" fill="#A9C9E6" fill-opacity=".10" stroke="#17458D" stroke-opacity=".14" stroke-width="1.5"/>
+<circle cx="743" cy="458" r="103" fill="#A9C9E6" fill-opacity=".12"/>
+</svg>
