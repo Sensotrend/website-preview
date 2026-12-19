@@ -13,8 +13,8 @@
     button.setAttribute('aria-expanded','false');
     button.setAttribute('aria-label',label(false));
   };
-  // Match sequential focus order to the responsive layout. The mobile nav is
-  // absolutely positioned, so moving it after the toggle changes no layout.
+  // Match sequential focus order to the responsive layout. Place the mobile disclosure
+  // after its toggle and keep the desktop reading order.
   const syncNavOrder = () => {
     const {button,nav} = menu();
     const switcher = document.querySelector('[data-language-switch]');
