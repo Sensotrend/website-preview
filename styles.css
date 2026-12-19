@@ -194,3 +194,6 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
 .test-id-page .test-status:empty{display:none}
 .test-format-link{grid-column:1/-1;margin:0;font-size:15px}
 @media(max-width:790px){.test-id-page .utility-heading{padding:32px 0 24px}.test-id-page .section.surface{padding:24px 0 30px}.test-id-page .test-layout{gap:24px}}
+
+/* Ensure the WCAG reference is visually recognizable as a link. */
+.accessibility-page .intro a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
