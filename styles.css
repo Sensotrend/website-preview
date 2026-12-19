@@ -197,3 +197,84 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
 
 /* Ensure the WCAG reference is visually recognizable as a link. */
 .accessibility-page .intro a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Reflow: allow content to shrink and wrap when users increase text spacing.
+   A 1fr track has an automatic minimum; use a zero minimum for single-column
+   layouts so long compounds cannot enlarge the track or its decorative art. */
+@media(max-width:790px){
+  :is(.hero-grid,.home .hero-grid,.editorial-split,.preamble,.section-head,
+      .story,.story-follow,.closing-vision .container,.callout .container,
+      .product-grid,.project-grid,.service-grid,.reason-grid,.practice-note,
+      .earlier-grid,.experience-grid,.policy-layout,.test-layout,.footer-grid){
+    grid-template-columns:minmax(0,1fr)
+  }
+  main{overflow-wrap:anywhere}
+  html[lang="fi"] main{hyphens:auto}
+  .product-heading > :first-child,.policy-nav a{min-inline-size:0}
+  .policy-nav a,.project > *,.product-heading{max-inline-size:100%}
+  .link{max-inline-size:100%}
+}
+
+/* An explicit increased-contrast preference takes priority over branding.
+   Use maximum-contrast functional colors, without changing type or content.
+   Decorative artwork is independent of these CSS tokens and never carries
+   the only copy of essential information. */
+@media(prefers-contrast:more){
+  :root{
+    --paper:#FFF;
+    --light:#FFF;
+    --ink:#000;
+    --blue:#000;
+    --muted:#000;
+    --deep:#000;
+    --sky:#FFF;
+    --lime:#FFF;
+    --line:#000;
+    --veil:#FFF;
+  }
+  .tint,.home .section:last-child,.about-page .closing-vision,
+  .availability,.review-notice{background:var(--paper)}
+  .site-header{background:var(--paper);backdrop-filter:none}
+  .eu-section,.dark,.test-result,.contact-strip{background:var(--deep);color:var(--light)}
+  .dark p,.dark .kicker,.dark .meta,.eu-section .earlier-work>h3,
+  .test-result p,.contact-strip p,.eu-section .earlier-grid a{color:var(--light)}
+  :is(.dark,.test-result,.contact-strip) a:not(.button){color:var(--light)}
+  .dark :is(.project-grid,.project,.earlier-grid,.earlier-grid article){
+    border-color:var(--light)
+  }
+  .menu-toggle,.test-form input:not([type=radio]),.test-form select,
+  .test-sex label,.test-number>span{border-color:var(--ink)}
+  .identifier{background:var(--deep);color:var(--light);border-color:var(--light)}
+  .identifier[aria-invalid=true]{border:3px double var(--light);outline-color:var(--light)}
+  .button:hover{background:#000}
+  .button.light:hover,.test-result .button:disabled{background:#FFF;color:#000}
+  .test-result .button:disabled{opacity:1;border-style:dashed}
+  /* Link affordance is visible without relying on color. */
+  main a:not(.button),.primary-nav a,.language-switch,.footer-nav a,
+  .footer-bottom a,.footer-contact a{
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:.18em
+  }
+  .link,.link:hover{border-bottom-color:transparent}
+  :is(.primary-nav,.footer-nav) a[aria-current=page]{text-decoration-thickness:3px}
+  :is(a,button,input,select,textarea):focus-visible,
+  .test-form :is(input,select):focus-visible,.identifier:focus-visible{
+    outline:4px solid var(--ink);
+    outline-offset:3px
+  }
+  :is(.dark,.test-result,.contact-strip) :is(a,button,input,select,textarea):focus-visible{
+    outline-color:var(--light)
+  }
+}
+/* In forced-colors mode the visitor's system palette is authoritative.
+   Borders (rather than background fills) keep the hamburger visible. */
+@media(forced-colors:active){
+  .menu-toggle span{background:none;border-top:2px solid ButtonText;height:0}
+  .primary-nav a[aria-current=page],.footer-nav a[aria-current=page]{
+    text-decoration:underline;text-decoration-thickness:3px
+  }
+  :is(a,button,input,select,textarea):focus-visible{
+    outline:3px solid Highlight;outline-offset:3px
+  }
+}
