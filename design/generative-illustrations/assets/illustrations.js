@@ -42,20 +42,25 @@
   }
   function meadow(raw){
     const o=options(raw),r=stream(o,'meadow'),j=a=>(r()-.5)*2*a*o.variation;
-    const fieldDefs=`<linearGradient id="field" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#E6E9DA" stop-opacity=".20"/><stop offset="1" stop-color="#5D94B7" stop-opacity=".52"/></linearGradient><radialGradient id="fieldFade"><stop offset="0" stop-color="white"/><stop offset=".67" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="fieldMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1040" height="780"><ellipse cx="520" cy="430" rx="566" ry="365" fill="url(#fieldFade)"/></mask><linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${BLUE}" stop-opacity=".70"/><stop offset=".76" stop-color="${BLUE}" stop-opacity=".37"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></linearGradient>`;
-    const hills=`<g mask="url(#fieldMask)"><path d="M0 591 Q160 ${548+j(38)} 320 ${584+j(26)} T670 ${594+j(24)} Q860 ${558+j(37)} 1040 530 V780 H0Z" fill="#A9C9E6" opacity=".20"/><path d="M0 642 Q225 ${590+j(32)} 390 ${624+j(25)} T745 ${630+j(22)} Q925 ${584+j(33)} 1040 565 V780 H0Z" fill="url(#field)"/><path d="M0 651 Q250 ${601+j(21)} 520 ${657+j(14)} T1040 600" fill="none" stroke="#FBF9F4" stroke-width="2" opacity=".85"/></g>`;
-    let body=ellipse(537,394,515,350,'url(#haze)',.74)+hills+hair(528+j(15),409+j(14),350+j(15),.19);
-    // Carefully placed focal flowers, rather than uniformly scattered random circles.
-    const anchors=[{x:112,y:510,R:55,kind:'orb'},{x:235,y:345,R:92,kind:'round'},{x:397,y:502,R:70,kind:'cluster'},{x:519,y:238,R:107,kind:'signature'},{x:664,y:405,R:82,kind:'glass'},{x:795,y:281,R:75,kind:'fine'},{x:940,y:475,R:81,kind:'round'}];
-    const plants=anchors.filter((a,i)=>i!==2||o.variation<.3||r()>.17*o.variation).map((a,i)=>({...a,x:a.x+j(a.kind==='signature'?10:22),y:a.y+j(34),R:a.R+j(a.R*.14),root:688+j(28),bend:j(42),op:a.kind==='signature'?1:clamp(.87+j(.12),.68,1)}));
-    for(const a of plants)a.x=clamp(a.x,a.R+8,1040-a.R-8);
-    const types=['round','fine','glass','cluster','orb'];
-    for(const a of plants){if(a.kind!=='signature'&&r()<o.variation*.30)a.kind=types[Math.floor(r()*types.length)];}
-    // Distant stems: quiet and small, not competing with the focal flower.
-    const distantCount=3+Math.round(r()*3*o.variation);
+    const MW=1440,MH=620;
+    const fieldDefs=`<linearGradient id="field" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#E6E9DA" stop-opacity=".18"/><stop offset="1" stop-color="#5D94B7" stop-opacity=".44"/></linearGradient><radialGradient id="fieldFade"><stop offset="0" stop-color="white"/><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="fieldMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="620"><ellipse cx="720" cy="454" rx="720" ry="165" fill="url(#fieldFade)"/></mask><linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${BLUE}" stop-opacity=".72"/><stop offset=".76" stop-color="${BLUE}" stop-opacity=".39"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></linearGradient>`;
+    const hills=`<g mask="url(#fieldMask)"><path d="M0 465 Q225 ${fmt(390+j(38))} 470 ${fmt(454+j(26))} T950 ${fmt(455+j(24))} Q1180 ${fmt(423+j(37))} 1440 425 V620 H0Z" fill="#A9C9E6" opacity=".22"/><path d="M0 518 Q300 ${fmt(465+j(32))} 550 ${fmt(508+j(25))} T1050 ${fmt(512+j(22))} Q1270 ${fmt(463+j(33))} 1440 464 V620 H0Z" fill="url(#field)"/><path d="M0 523 Q340 ${fmt(479+j(21))} 720 ${fmt(533+j(14))} T1440 484" fill="none" stroke="#FBF9F4" stroke-width="2" opacity=".78"/></g>`;
+    let body=ellipse(720,329,700,269,'url(#haze)',.49)+hills;
+    // The seed selects a gently different meadow silhouette; the open horizon remains.
+    const family=Math.floor(r()*3),focalIndex=[3,5,6][family];
+    const heights=[[305,224,340,145,272,210,345,240,310],[330,270,188,309,247,133,222,340,263],[285,340,225,314,172,285,140,242,325]][family];
+    const kinds=['glass','round','cluster','fine','orb','round','glass','cluster','fine'];
+    const plants=[];let omitted=0;
+    for(let i=0;i<9;i++){
+      if(i!==focalIndex && i>0 && i<8 && omitted<2 && r()<o.variation*.15){omitted++;continue;}
+      const signaturePlant=i===focalIndex,R=signaturePlant?91+j(8):[62,78,54,76,63,80,74,55,61][i]+j(13);
+      let x=115+i*151+j(32);x=clamp(x,R+20,MW-R-20);
+      plants.push({x,y:heights[i]+j(42),R,kind:signaturePlant?'signature':r()<.32*o.variation?kinds[Math.floor(r()*kinds.length)]:kinds[i],root:555+j(30),bend:j(50),op:signaturePlant?1:clamp(.85+j(.18),.64,.98)});
+    }
+    const distantCount=5+Math.round(r()*5*o.variation);
     for(let i=0;i<distantCount;i++){
-      const x=42+i*(925/Math.max(1,distantCount-1))+j(24),y=440+j(80),R=14+j(6);
-      body+=path(`M${fmt(x)} ${fmt(y)} Q${fmt(x+j(22))} ${fmt(y+124)} ${fmt(x+j(30))} 680`,'url(#stem)',1.15,.42)+hair(x,y,R*1.6,.18)+circle(x,y,R,SKY,.26)+circle(x,y,R*.40,BLUE,.14);
+      const x=65+i*1310/Math.max(1,distantCount-1)+j(30),y=355+j(82),R=12+j(5);
+      body+=path(`M${fmt(x)} ${fmt(y)} Q${fmt(x+j(22))} ${fmt(y+70)} ${fmt(x+j(30))} 555`,'url(#stem)',1.15,.42)+hair(x,y,R*1.6,.15)+circle(x,y,R,SKY,.26)+circle(x,y,R*.40,BLUE,.14);
     }
     function flower(a,i){
       const {x,y,R,root,bend,kind,op}=a,stemBase=x+bend*.8;let art='';
@@ -85,11 +90,11 @@
       const strength=fmt((.6+r()*1.25)*((i%2)?1:-1));
       return `<g class="art-sway" data-flower="${kind}" style="--sway:${strength}deg;transform-origin:${fmt(stemBase)}px ${fmt(root)}px">${art}</g>`;
     }
-    // Main flower stays above the field. The line touches several neighbouring species, but is not a hub-and-spoke diagram.
-    const focal=plants.find(a=>a.kind==='signature'),left=plants[1],right=plants.find(a=>a.x>740)||plants.at(-1);
-    body+=path(`M${fmt(left.x-63)} ${fmt(left.y+65)} C${fmt(left.x-20)} ${fmt(left.y-60)} ${fmt(focal.x-97)} ${fmt(focal.y+118)} ${fmt(focal.x)} ${fmt(focal.y-25)} S${fmt(right.x-40)} ${fmt(right.y+105)} ${fmt(right.x)} ${fmt(right.y-14)} S980 310 992 472`,'url(#thread)',3,.87);
+    // Pollination is a gentle exchange across the field, not a central hub.
+    const focal=plants.find(a=>a.kind==='signature'),left=plants[Math.max(0,plants.indexOf(focal)-2)],right=plants[Math.min(plants.length-1,plants.indexOf(focal)+2)];
+    body+=path(`M${fmt(left.x-25)} ${fmt(left.y+47)} Q${fmt(left.x+80)} ${fmt(left.y-56)} ${fmt(focal.x)} ${fmt(focal.y+7)} T${fmt(right.x+42)} ${fmt(right.y-8)}`,'url(#thread)',3,.94);
     body+=plants.map(flower).join('');
-    return wrap('Let all flowers bloom','A meadow of diverse circular flowers on shared ground, with a single signature blue ring and a fine trace of shared light.',o,body,fieldDefs);
+    return wrap('Let all flowers bloom','An open meadow of diverse circular flowers on shared ground, with a single signature blue ring and a fine trace of shared light.',o,body,fieldDefs,MW,MH);
   }
   function exchange(raw){
     const o=options(raw),r=stream(o,'exchange'),j=a=>(r()-.5)*2*a*o.variation;
@@ -173,44 +178,65 @@
   function personAt(x,y,R,kind,op=1){return `<g data-person="true">${shoulders(x,y+R*3.1,R*2.35,op)}${head(x,y,R,kind,op)}</g>`;}
   function individual(raw){
     const {o,r,j}=variation(raw,'individual'),x=520+j(10),y=248+j(12),R=120+j(8);
-    let body=ellipse(520,408,475,345,'url(#haze)',.70)+hair(520,390,333+j(18),.18)+hair(520+j(19),390,255+j(17),.20)+shoulders(x,692,298+j(16),.94);
+    const hubX=x+24,hubY=433+j(16);
+    let body=ellipse(520,408,475,345,'url(#haze)',.58)+shoulders(x,692,292+j(15),.88);
     // Distinct small circular data views, not literal application screenshots.
-    const nodes=[[153,206,64,'record'],[866,204,82,'trend'],[160,543,64,'points'],[881,508,76,'bars'],[300,120,31,'orb'],[753,613,37,'glass']];
+    const nodes=[[157,198,75,'record'],[870,175,89,'trend'],[151,510,73,'points'],[869,511,84,'bars'],[289,118,26,'orb'],[754,620,27,'glass']];
     for(const [nx,ny,nr,type] of nodes){const a=nx+j(24),b=ny+j(29),s=nr+j(nr*.15);
-      body+=path(`M${fmt(a)} ${fmt(b)} Q${fmt((a+x)/2+j(58))} ${fmt((b+y)/2+j(62))} ${fmt(x)} ${fmt(y+R*.5)}`,BLUE,1.3,.24);
+      if(type!=='orb'&&type!=='glass')body+=path(`M${fmt(a)} ${fmt(b)} Q${fmt((a+hubX)/2+j(80))} ${fmt(b+((hubY-b)*.65)+j(62))} ${fmt(hubX)} ${fmt(hubY)}`,BLUE,1.7,.34);
       if(type==='orb'||type==='glass'){body+=head(a,b,s,type,.8);continue;}
-      body+=circle(a,b,s,SKY,.13)+hair(a,b,s,.42);
+      body+=circle(a,b,s,SKY,.13)+hair(a,b,s,.52);
       if(type==='record')for(let k=0;k<3+Math.round(r()*o.variation);k++){let yy=b-s*.36+k*s*.25;body+=circle(a-s*.48,yy,3,BLUE,.54)+path(`M${fmt(a-s*.30)} ${fmt(yy)} H${fmt(a+s*(.35+j(.12)))}`,BLUE,2.1,.60);}
       if(type==='trend'){let d=`M${fmt(a-s*.65)} ${fmt(b+s*.25)}`;for(let k=1;k<=5;k++)d+=` L${fmt(a-s*.65+k*s*.26)} ${fmt(b+s*(.18-k*.073+j(.24)))}`;body+=path(d,BLUE,2.2,.72);}
       if(type==='points')for(let k=0;k<9;k++){const angle=r()*TAU,rr=s*.68*Math.sqrt(r());body+=circle(a+rr*Math.cos(angle),b+rr*Math.sin(angle),3+r()*3,BLUE,.42+r()*.24);}
       if(type==='bars')for(let k=0;k<5;k++){const xx=a-s*.52+k*s*.26,h=s*(.25+r()*.6);body+=path(`M${fmt(xx)} ${fmt(b+s*.44)} V${fmt(b+s*.44-h)}`,BLUE,5,.65);}
     }
-    body+=path(`M250 442 C329 513 504 606 660 ${fmt(532+j(32))} S825 381 870 329`,'url(#thread)',2.9,.92)+`<g class="art-light">${circle(861,330,38,'url(#light)',.74)}${circle(861,330,7,LIME,.9)}</g>`+head(x,y,R,'signature');
-    return wrap('The individual in control','A person with an open shoulder arc at the centre of varied circular health-data views and fine paths.',o,body,shoulderDefs);
+    // The strong active strand links the person's own gathered information to new use.
+    body+=path(`M${fmt(165+j(12))} 510 C315 591 406 ${fmt(hubY+62)} ${fmt(hubX)} ${fmt(hubY)} S747 ${fmt(285+j(32))} 861 177`,BLUE,1.3,.27)+path(`M${fmt(165+j(12))} 510 C315 591 406 ${fmt(hubY+62)} ${fmt(hubX)} ${fmt(hubY)} S747 ${fmt(285+j(32))} 861 177`,'url(#thread)',3.5,.92);
+    body+=`<g class="art-light">${circle(hubX,hubY,62,'url(#light)',.79)}${circle(hubX,hubY,8,LIME,.94)}</g>`+head(x,y,R,'signature');
+    return wrap('The individual in control','Distinct health information converges around the person, with an active path towards insight.',o,body,shoulderDefs);
   }
   function community(raw){
-    const {o,r,j}=variation(raw,'community');let body=ellipse(520,392,470,315,'url(#haze)',.80)+hair(527+j(12),393+j(16),315,.13);
-    // Back and front rows interleave with a protected signature member. Small differences
-    // in head sizes and heights represent diverse people, not a hierarchy.
-    const people=[{x:350,y:202,R:52,k:'glass',op:.62},{x:705,y:204,R:55,k:'orb',op:.68},{x:150,y:390,R:58,k:'orb',op:.88},{x:372,y:355,R:74,k:'signature',op:.91},{x:606,y:387,R:72,k:'glass',op:.86},{x:851,y:357,R:59,k:'orb',op:.89}];
-    if(r()<o.variation*.42)people.splice(1,0,{x:524,y:172,R:39,k:'glass',op:.45});
-    if(r()<o.variation*.25)people.splice(0,1);
-    for(const p of people){const R=p.R+j(p.R*.13);body+=personAt(p.x+j(22),p.y+j(24),R,p.k,p.op);}
-    body+=path(`M100 640 Q280 ${fmt(608+j(28))} 511 672 T960 632`,BLUE,1.5,.28);
-    return wrap('Shaped by lived experience','A community of different people, circular heads, open shoulder arcs and common ground.',o,body,shoulderDefs);
+    const {o,r,j}=variation(raw,'community');let body=ellipse(520,395,465,280,'url(#haze)',.51);
+    // Offset groups, changing silhouettes and depth; the signature ring is one member.
+    const family=Math.floor(r()*3);
+    const groups=[
+      [[160,285,49,'glass',.65],[321,193,44,'solid',.64],[520,266,72,'signature',.92],[745,202,54,'orb',.79],[282,418,60,'orb',.86],[713,401,65,'glass',.79],[876,353,43,'solid',.68]],
+      [[213,215,49,'solid',.58],[436,181,40,'glass',.58],[767,235,57,'glass',.67],[161,403,54,'orb',.88],[385,345,70,'signature',.9],[632,398,59,'solid',.77],[854,388,54,'orb',.84]],
+      [[149,286,43,'solid',.66],[310,220,56,'glass',.68],[620,183,47,'glass',.61],[831,282,50,'orb',.80],[280,406,64,'orb',.83],[548,349,75,'signature',.92],[768,421,54,'solid',.73]]
+    ][family];
+    for(let i=0;i<groups.length;i++){
+      const [x,y,baseR,k,op]=groups[i];
+      if(k!=='signature'&&i===1&&r()<o.variation*.30)continue;
+      const R=baseR+j(baseR*.16),xx=x+j(34),yy=y+j(30);
+      body+=`<g data-person="true">${shoulders(xx,yy+R*(2.9+j(.22)),R*(2+j(.28)),op)}${k==='solid'?circle(xx,yy,R,SKY,op*.54)+hair(xx,yy,R,.30):head(xx,yy,R,k,op)}</g>`;
+    }
+    body+=path(`M82 628 C266 ${fmt(592+j(42))} 355 640 517 618 S797 ${fmt(608+j(35))} 963 635`,BLUE,1.3,.24);
+    return wrap('Shaped by lived experience','An open gathering of distinct people, at different distances and with open shoulder arcs.',o,body,shoulderDefs);
   }
   function shared(raw){
-    const {o,r,j}=variation(raw,'shared'),x=520+j(22),y=389+j(18),R=165+j(21);
-    const ax=353+j(28),ay=365+j(27),bx=696+j(28),by=389+j(26);
-    let body=ellipse(520,391,465,337,'url(#haze)',.84)+circle(ax,ay,218+j(24),SKY,.20)+hair(ax,ay,221+j(12),.34)+circle(bx,by,217+j(26),SKY,.20)+hair(bx,by,220+j(14),.32);
-    body+=circle(ax-34,ay-118,100+j(18),'url(#glass)',.80)+circle(bx+23,by+117,112+j(20),'url(#glass)',.88);
-    for(const [xx,yy,rr,kind] of [[292,205,32,'glass'],[260,544,38,'orb'],[787,223,27,'solid'],[834,500,49,'glass']]){
-      const a=xx+j(30),b=yy+j(24),v=rr+j(8);body+=kind==='solid'?circle(a,b,v,BLUE,.20):head(a,b,v,kind,.75);
+    const {o,r,j}=variation(raw,'shared'),x=708+j(19),y=380+j(20),R=223+j(14),focusX=x-32+j(12),focusY=y+12+j(12);
+    const d=`<clipPath id="understanding"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><radialGradient id="insight" cx=".40" cy=".41" r=".72"><stop stop-color="#F4F4CE" stop-opacity=".85"/><stop offset=".48" stop-color="#B9D7E4" stop-opacity=".65"/><stop offset="1" stop-color="#4F88B7" stop-opacity=".46"/></radialGradient>`;
+    let body=ellipse(x,390,300,305,'url(#haze)',.70);
+    const sources=[[203,200,76,'record'],[314,365,90,'trend'],[186,556,63,'points']];
+    const nodes=sources.map(([xx,yy,rr,kind])=>({x:xx+j(30),y:yy+j(24),R:rr+j(11),kind}));
+    for(const n of nodes){
+      const {x:a,y:b,R:rr,kind}=n;
+      body+=path(`M${fmt(a+rr*.75)} ${fmt(b)} C${fmt(a+rr+140)} ${fmt(b+j(40))} ${fmt(x-250)} ${fmt(focusY+j(84))} ${fmt(focusX)} ${fmt(focusY)}`,BLUE,1.6,.44);
+      body+=circle(a,b,rr,kind==='record'?'url(#glass)':SKY,kind==='trend'?.22:.42)+hair(a,b,rr,.52);
+      if(kind==='record')for(let k=0;k<4;k++){const yy=b-rr*.35+k*rr*.22;body+=circle(a-rr*.46,yy,3.8,BLUE,.62)+path(`M${fmt(a-rr*.29)} ${fmt(yy)} H${fmt(a+rr*(.28+j(.15)))}`,BLUE,2.1,.59);}
+      if(kind==='trend'){let line=`M${fmt(a-rr*.62)} ${fmt(b+rr*.23)}`;for(let k=1;k<=5;k++)line+=` L${fmt(a-rr*.62+rr*.245*k)} ${fmt(b+rr*(.30-k*.11+j(.22)))}`;body+=path(line,BLUE,2.5,.74);}
+      if(kind==='points')for(let k=0;k<12;k++){const q=r()*TAU,pr=rr*.69*Math.sqrt(r());body+=circle(a+Math.cos(q)*pr,b+Math.sin(q)*pr,3+r()*3,BLUE,.33+r()*.37);}
     }
-    body+=circle(x,y,R*1.3,'url(#light)',.49)+path(`M110 498 C264 ${fmt(572+j(38))} 381 345 ${fmt(x)} ${fmt(y)} S771 ${fmt(258+j(30))} 924 318`,BLUE,1.6,.47)+path(`M120 293 C305 ${fmt(206+j(31))} 390 476 ${fmt(x)} ${fmt(y)} S779 ${fmt(523+j(32))} 918 468`,BLUE,1.8,.40)+path(`M243 537 Q${fmt(x-90)} ${fmt(y-60)} ${fmt(x)} ${fmt(y)} T780 ${fmt(y-46+j(36))}`,'url(#thread)',3,.90);
-    body+=circle(x,y,R*8/11,'url(#glass)',.73)+signature(x,y,R)+`<g class="art-light">${circle(x-13,y-12,96,'url(#light)',.83)}${circle(x-13,y-12,12+j(3),LIME,.90)}</g>`;
-    if(r()<o.variation*.55)body+=hair(x+R*.70,y+R*.61,48+j(9),.21);
-    return wrap('Shared understanding','Two translucent fields meet in a circular shared view; light emerges where they overlap.',o,body);
+    body+=circle(x,y,R,'url(#insight)',.93)+`<g clip-path="url(#understanding)">`;
+    // Inside the clear view the separate shapes form one coherent circular image.
+    body+=circle(x-R*.38,y-R*.22,R*.83,SKY,.31)+circle(x+R*.25,y+R*.36,R*.72,'#548FC0',.24)+circle(x+R*.36,y-R*.30,R*.59,'url(#glass)',.72);
+    body+=path(`M${fmt(x-R)} ${fmt(y+R*.30)} Q${fmt(x-R*.38)} ${fmt(y+R*.60)} ${fmt(focusX)} ${fmt(focusY)} T${fmt(x+R)} ${fmt(y-R*.40)}`,BLUE,1.65,.64);
+    body+=path(`M${fmt(x-R)} ${fmt(y-R*.35)} Q${fmt(x-R*.40)} ${fmt(y-R*.56)} ${fmt(focusX)} ${fmt(focusY)} T${fmt(x+R)} ${fmt(y+R*.35)}`,BLUE,1.65,.48);
+    body+=`<g class="art-light">${circle(focusX,focusY,111,'url(#light)',.88)}${circle(focusX,focusY,8,LIME,.95)}</g></g>`+hair(x,y,R,.65);
+    body+=signature(focusX,focusY,61+j(5));
+    body+=path(`M${fmt(nodes[2].x+nodes[2].R*.6)} ${fmt(nodes[2].y)} C${fmt(x-300)} ${fmt(y+R*.80)} ${fmt(x-160)} ${fmt(focusY+36)} ${fmt(focusX)} ${fmt(focusY)}`,'url(#thread)',3.0,.97);
+    return wrap('Shared understanding','Distinct sources of information combine into a coherent, illuminated view.',o,body,d);
   }
   // A daylight-aware circular lake, local to the app-choice illustration. Its landscape
   // and ripple streams are time-independent, like the main reflection generator.
@@ -228,7 +254,7 @@
     return {defs:d,body:art+`<g class="art-ripple">${ripples}</g></g>`+hair(x,y,R,.55)};
   }
   function apps(raw){
-    const {o,r,j}=variation(raw,'apps'),left={x:214+j(18),y:300+j(15),R:125+j(9)},right={x:838+j(16),y:298+j(15),R:125+j(9)},middle={x:520+j(8),y:359+j(8),R:180+j(9)},lens={x:543+j(10),y:487+j(12),R:202+j(7)};
+    const {o,r,j}=variation(raw,'apps'),left={x:214+j(18),y:300+j(15),R:125+j(9)},right={x:838+j(16),y:298+j(15),R:125+j(9)},middle={x:520+j(8),y:359+j(8),R:180+j(9)},lens={x:554+j(12),y:455+j(13),R:191+j(7)};
     let body=ellipse(521,401,490,320,'url(#haze)',.69),d='';
     body+=circle(left.x,left.y,left.R,'#D6E4E9',.78)+hair(left.x,left.y,left.R,.52);
     // Busy radial analytical instrument: concentric scales and an abstract signal path.
@@ -243,11 +269,10 @@
     // same scene is visible inside the optical aperture at a different scale.
     const aperture=lens.R*8/11,scale=1.09;d+=`<clipPath id="app-aperture"><circle cx="${lens.x}" cy="${lens.y}" r="${aperture}"/></clipPath><filter id="lensShadow"><feGaussianBlur stdDeviation="7"/></filter>`;
     body+=circle(lens.x+10,lens.y+15,lens.R*.865,'none',.13,'#102E57',lens.R*3/11,'filter="url(#lensShadow)"');
-    // A lower portion of the aperture contains the paper background where the lens
-    // extends beyond the source scene, reinforcing its independence.
+    // Leave the area beyond the scene transparent, so the lens transmits the page surface.
     const magnifiedDefs=lake.defs.replaceAll('option-lake-','magnified-lake-');
     // Use the identical seeded terrain and ripples as the unfocused scene.
-    d+=magnifiedDefs;body+=`<g clip-path="url(#app-aperture)">${circle(lens.x,lens.y,aperture,PAPER,.90)}<g transform="translate(${fmt(lens.x*(1-scale))} ${fmt(lens.y*(1-scale))}) scale(${scale})">${lake.body.replaceAll('option-lake-','magnified-lake-')}</g></g>`;
+    d+=magnifiedDefs;body+=`<g clip-path="url(#app-aperture)">${circle(lens.x,lens.y,aperture,SKY,.08)}<g transform="translate(${fmt(lens.x*(1-scale))} ${fmt(lens.y*(1-scale))}) scale(${scale})">${lake.body.replaceAll('option-lake-','magnified-lake-')}</g></g>`;
     body+=signature(lens.x,lens.y,lens.R)+path(`M${fmt(lens.x-lens.R*.68)} ${fmt(lens.y-lens.R*.54)} Q${fmt(lens.x-lens.R*.25)} ${fmt(lens.y-lens.R*.88)} ${fmt(lens.x+lens.R*.15)} ${fmt(lens.y-lens.R*.74)}`,SKY,2,.66);
     return wrap('Different ways to use health data','Three distinct circular app experiences — radial analytics, a seasonal lake and a simple sphere — with an independent optical lens in the foreground.',o,body,d);
   }
@@ -276,31 +301,40 @@
     return wrap('A European meadow beneath a shared sky','A night-blue meadow of diverse flowers beneath twelve fixed lights, suggesting shared European possibilities.',o,body,d);
   }
   function space(raw){
-    const {o,r,j}=variation(raw,'space');const dome='M75 566 C75 318 174 103 520 103 C866 103 965 318 965 566 Q520 664 75 566 Z';
-    const d=`<clipPath id="dome-field"><path d="${dome}"/></clipPath><radialGradient id="dome" cx="50%" cy="42%" r="70%"><stop stop-color="#102E57"/><stop offset=".64" stop-color="#17458D"/><stop offset=".90" stop-color="#78A5CC"/><stop offset="1" stop-color="#F5F2EA" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#D4EC55" stop-opacity=".24"/><stop offset=".55" stop-color="#A9C9E6" stop-opacity=".10"/><stop offset="1" stop-color="#A9C9E6" stop-opacity="0"/></linearGradient>`;
-    let body=ellipse(520,404,478,342,'url(#haze)',.72)+`<path d="${dome}" fill="url(#dome)"/><g clip-path="url(#dome-field)">`;
-    const n=48+Math.round(r()*48*o.variation);for(let i=0;i<n;i++){const xx=105+r()*830,yy=110+r()*390;body+=circle(xx,yy,.8+r()*2.2,i%15===0?LIME:'#FBF9F4',.26+r()*.42);}
-    for(let i=0;i<3;i++){const rr=175+i*80;body+=ellipse(520,330,rr,rr*.60,'none',.28,`transform="rotate(${fmt(-10+j(9))} 520 330)" stroke="${SKY}" stroke-width="1.25"`);}
-    const planets=[[290,312,51],[710,238,34],[804,385,68]];if(r()<o.variation*.42)planets.push([431,206,17]);
-    // Geometrically straight, translucent beams imply projected light, not painted sways.
-    for(let i=0;i<planets.length;i++){const [x,y,R]=planets[i],xx=x+j(42),yy=y+j(38),rr=R+j(R*.25);body+=`<path d="M520 522 L${fmt(xx-rr*.82)} ${fmt(yy)} L${fmt(xx+rr*.82)} ${fmt(yy)}Z" fill="url(#beam)" opacity=".72"/>`+circle(xx,yy,rr*1.35,'url(#glass)',.50)+circle(xx,yy,rr,'url(#orb)',1)+circle(xx,yy,rr*1.13,'none',.39,SKY,1.2);if(i===2)body+=circle(xx+rr*.23,yy+rr*.23,6,LIME,.92);}
-    body+=`</g>`+path('M77 553 C76 287 245 105 520 103 C795 105 963 287 964 553',BLUE,2.1,.38)+path('M168 412 C204 222 346 144 520 138 C693 144 835 222 872 412',SKY,1.5,.38);
-    body+=ellipse(520,622,130,36,'url(#haze)',.8)+`<path d="M482 563 Q479 589 458 606 Q520 627 582 606 Q561 590 558 563Z" fill="${BLUE}" opacity=".82"/>`+ellipse(520,609,68,18,'#102E57',.72)+circle(520,536,62,'url(#orb)')+signature(520,514,36)+`<g class="art-light">${circle(520,514,25,'url(#light)',1)}${circle(520,514,7,LIME,.96)}</g>`+hair(486,549,8,.75)+hair(556,550,9,.75);
-    const audience=[[158,548,30],[244,577,34],[338,602,38],[702,602,38],[796,577,34],[882,548,30]];
-    if(r()<o.variation*.55)audience.splice(1,0,[199,533,22]);if(r()<o.variation*.40)audience.splice(audience.length-1,0,[841,535,23]);
-    for(const [x,y,R] of audience){const xx=x+j(14),yy=y+j(13),rr=R+j(4);body+=`<g data-audience="true">${shoulders(xx,yy+rr*2.7,rr*1.9,.75)}${circle(xx,yy,rr,BLUE,.60+r()*.22)}</g>`;}
-    return wrap('A vision of space','An optical projector opens a shared planetarium vision of possibilities for an audience beneath a star field.',o,body,d+shoulderDefs);
+    const {o,r,j}=variation(raw,'space');
+    const dome='M65 545 C65 262 244 117 520 117 C796 117 975 262 975 545 Q520 610 65 545 Z';
+    const d=`<clipPath id="dome-field"><path d="${dome}"/></clipPath><radialGradient id="dome" cx="52%" cy="28%" r="79%"><stop stop-color="#102E57" stop-opacity=".92"/><stop offset=".46" stop-color="#36669B" stop-opacity=".86"/><stop offset=".8" stop-color="#88B0CB" stop-opacity=".56"/><stop offset="1" stop-color="#A9C9E6" stop-opacity=".08"/></radialGradient><linearGradient id="dome-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="dome-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1040" height="780"><rect width="1040" height="660" fill="url(#dome-fade)"/></mask><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="${LIME}" stop-opacity=".60"/><stop offset=".62" stop-color="#CADEE5" stop-opacity=".20"/><stop offset="1" stop-color="#CADEE5" stop-opacity=".08"/></linearGradient>`;
+    let body=ellipse(520,411,483,342,'url(#haze)',.49)+`<g mask="url(#dome-mask)"><path d="${dome}" fill="url(#dome)"/><g clip-path="url(#dome-field)">`;
+    const n=20+Math.round(r()*28*o.variation);
+    for(let i=0;i<n;i++){const xx=105+r()*830,yy=130+r()*330;body+=circle(xx,yy,.8+r()*1.7,i%18===0?LIME:'#FBF9F4',.16+r()*.37);}
+    // The projected shapes are imagined possibilities, not a literal solar system.
+    const windows=[[255,320,85],[462,259,115],[744,306,94],[837,410,58]];
+    if(r()<o.variation*.40)windows.splice(3,1);
+    for(let i=0;i<windows.length;i++){const [x,y,R]=windows[i],xx=x+j(42),yy=y+j(35),rr=R+j(R*.17);
+      body+=`<path d="M520 555 L${fmt(xx-rr*.60)} ${fmt(yy-rr*.28)} L${fmt(xx+rr*.60)} ${fmt(yy-rr*.28)}Z" fill="url(#beam)" opacity=".67"/>`;
+      body+=circle(xx,yy,rr,'url(#glass)',.67)+circle(xx,yy,rr,'none',.46,SKY,1.35);
+      if(i===1)body+=circle(xx+rr*.22,yy-rr*.18,rr*.48,'url(#glass)',.66)+circle(xx-rr*.29,yy+rr*.21,rr*.40,SKY,.24)+circle(xx,yy,10,LIME,.88);
+      else if(i===0)body+=circle(xx-rr*.20,yy+rr*.12,rr*.58,'none',.65,'#D6E4E9',1.45)+circle(xx+rr*.31,yy-rr*.16,rr*.38,SKY,.36);
+      else body+=circle(xx,yy,rr*.42,SKY,.34)+circle(xx+rr*.18,yy-rr*.17,rr*.24,'url(#glass)',.76);
+    }
+    body+=`</g>`+path('M65 545 C65 262 244 117 520 117 C796 117 975 262 975 545',BLUE,2,.48)+path('M129 520 C135 295 281 159 520 159 C759 159 905 295 911 520',SKY,1.65,.55)+path('M191 484 C226 323 352 217 520 215 C687 217 814 323 849 484',SKY,1.25,.25)+`</g>`;
+    // A low optical instrument in an architectural space, rather than a character.
+    body+=ellipse(520,595,114,33,'url(#haze)',.72)+ellipse(520,588,64,15,BLUE,.66)+ellipse(520,577,58,14,'#5C8FAE',.90)+ellipse(520,565,43,12,'url(#glass)',1)+signature(520,555,23)+`<g class="art-light">${circle(520,555,28,'url(#light)',.83)}${circle(520,555,5,LIME,.93)}</g>`;
+    const audience=[[153,542,26],[233,571,32],[333,599,33],[707,598,33],[807,573,31],[887,544,26]];
+    if(r()<o.variation*.52)audience.splice(1,0,[203,532,18]);if(r()<o.variation*.38)audience.splice(audience.length-1,0,[843,526,20]);
+    for(const [x,y,R] of audience){const xx=x+j(18),yy=y+j(13),rr=R+j(4);body+=`<g data-audience="true">${shoulders(xx,yy+rr*2.7,rr*1.9,.60)}${circle(xx,yy,rr,BLUE,.43+r()*.20)}</g>`;}
+    return wrap('A vision of space','Under an architectural dome, a low optical projector and audience imagine new possibilities together.',o,body,d+shoulderDefs);
   }
   function shaped(raw){
-    const {o,r,j}=variation(raw,'shaped'),x=521+j(10),y=481+j(12),R=216+j(14),hx=521+j(11),hy=160+j(9);
-    const d=`<clipPath id="community-lake"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><linearGradient id="community-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83AFCD"/><stop offset="1" stop-color="#D9E5E5"/></linearGradient>`;
-    let body=ellipse(520,407,470,337,'url(#haze)',.66)+hair(520,434,301+j(14),.20);
-    for(const [xx,yy,rr] of [[198,244,50],[331,174,31],[708,174,33],[848,245,49]]){const a=xx+j(22),b=yy+j(20),R=rr+j(8);body+=circle(a,b,R,'url(#glass)',.68)+hair(a,b,R,.65)+circle(a,b+142,R*2.52,SKY,.08);}
-    if(r()<o.variation*.50)body+=circle(890+j(19),398+j(22),64+j(13),'url(#glass)',.36);
-    body+=circle(192+j(19),452+j(24),141+j(13),SKY,.16)+hair(192,452,141,.30)+circle(850+j(19),436+j(24),142+j(18),SKY,.16)+hair(850,436,142,.30);
-    body+=`<g clip-path="url(#community-lake)"><rect x="${x-R}" y="${y-R}" width="${R*2}" height="${R*2}" fill="url(#community-sky)"/><path d="M${x-R} ${fmt(y+8)} Q${fmt(x-R*.45)} ${fmt(y-38+j(35))} ${x} ${fmt(y-14)} T${x+R} ${fmt(y-39+j(26))} V${y+R} H${x-R}Z" fill="#5E92B9" opacity=".49"/><path d="M${x-R} ${fmt(y+62)} Q${fmt(x-R*.4)} ${fmt(y+22+j(26))} ${x} ${fmt(y+54)} T${x+R} ${fmt(y+44+j(15))} V${y+R} H${x-R}Z" fill="${BLUE}" opacity=".28"/></g>`+hair(x,y,R,.65);
-    body+=head(hx,hy,78+j(7),'signature')+path(`M188 458 C322 ${fmt(409+j(30))} 385 532 ${fmt(x)} ${fmt(y)} S720 429 854 468`,'url(#thread)',3.2,.92)+path(`M198 464 C334 ${fmt(572+j(28))} 387 549 ${fmt(x)} ${fmt(y)} S731 482 851 468`,BLUE,1.3,.36);
-    return wrap('Shaped by many','Several independent circular forms surround a common landscape, recalling the people who shaped Sensotrend.',o,body,d);
+    const {o,r,j}=variation(raw,'shaped'),x=752+j(14),y=367+j(12),R=232+j(14),hx=185+j(12),hy=443+j(15);
+    const d=`<clipPath id="community-lake"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><linearGradient id="community-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8DB9D0"/><stop offset="1" stop-color="#E3ECE6"/></linearGradient><linearGradient id="community-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B1C9D3"/><stop offset="1" stop-color="#5B8CAB"/></linearGradient>`;
+    // A small origin expands into independent possibilities. No head over a closed torso.
+    let body=ellipse(520,410,490,300,'url(#haze)',.56)+hair(390+j(12),397+j(12),148+j(16),.24)+circle(385+j(17),398+j(18),147+j(16),SKY,.20);
+    body+=circle(537+j(21),300+j(19),132+j(14),'url(#glass)',.72)+hair(537,300,132,.36)+circle(453+j(22),570+j(16),69+j(8),SKY,.24);
+    body+=`<g clip-path="url(#community-lake)"><rect x="${x-R}" y="${y-R}" width="${R*2}" height="${R*2}" fill="url(#community-sky)"/><rect x="${x-R}" y="${y+24}" width="${R*2}" height="${R}" fill="url(#community-water)"/><path d="M${x-R} ${fmt(y+24)} Q${fmt(x-R*.5)} ${fmt(y-24+j(29))} ${x} ${fmt(y+16)} T${x+R} ${fmt(y-12+j(19))} V${y+R} H${x-R}Z" fill="#5E92B9" opacity=".37"/><path d="M${x-R} ${fmt(y+58)} Q${fmt(x-R*.4)} ${fmt(y+29+j(23))} ${x} ${fmt(y+62)} T${x+R} ${fmt(y+41+j(13))} V${y+R} H${x-R}Z" fill="${BLUE}" opacity=".21"/></g>`+hair(x,y,R,.56);
+    body+=path(`M${fmt(hx)} ${fmt(hy)} C345 ${fmt(544+j(36))} 463 ${fmt(491+j(37))} 566 426 S811 ${fmt(373+j(22))} 948 389`,'url(#thread)',3,.92)+path(`M${fmt(hx-51)} ${fmt(hy-35)} Q475 ${fmt(217+j(22))} 956 314`,BLUE,1.4,.28);
+    body+=head(hx,hy,84+j(10),'signature')+circle(320+j(18),213+j(18),37+j(7),'url(#orb)',.85);
+    return wrap('Shaped by many','One small origin opens into independent circular fields and a shared landscape.',o,body,d);
   }
   function origin(raw){
     const {o,r,j}=variation(raw,'origin'),x=520+j(17),y=204+j(14),R=135+j(10),shoulderR=353+j(16);
@@ -308,23 +342,23 @@
     let body=ellipse(x,405,480+j(11),336,'url(#haze)',.61+j(.12))+hair(x,y,R+42+j(10),.18)+shoulders(x,667+j(8),shoulderR,.85+j(.12))+head(x,y,R,'signature');
     return wrap('A personal origin','A single circular head over an open upper arc, without a closed body silhouette.',o,body,shoulderDefs);
   }
-  const openFade=`<radialGradient id="openEdge" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(600 400) scale(732 496)"><stop offset="0" stop-color="white"/><stop offset=".69" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="openEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800"><rect width="1200" height="800" fill="url(#openEdge)"/></mask>`;
+  const openFade=`<radialGradient id="openEdge" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(600 400) scale(596 397)"><stop offset="0" stop-color="white"/><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="openEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800"><rect width="1200" height="800" fill="url(#openEdge)"/></mask>`;
   function passage(raw){
     const {o,r,j}=variation(raw,'passage'),x=824+j(27),y=336+j(19),rx=238+j(18),ry=267+j(18),rot=-23+j(4);
     const ellipseTransform=`transform="rotate(${fmt(rot)} ${fmt(x)} ${fmt(y)})"`;
     const d=openFade+`<radialGradient id="far-glow" cx=".77" cy=".34" r=".77"><stop stop-color="#FFF8D8"/><stop offset=".44" stop-color="#BBDAE2"/><stop offset="1" stop-color="#32648B"/></radialGradient><linearGradient id="optical-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CAE1E6" stop-opacity=".38"/><stop offset=".56" stop-color="#5A91B4" stop-opacity=".10"/><stop offset="1" stop-color="#235B8C" stop-opacity=".21"/></linearGradient><clipPath id="far-window"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${ellipseTransform}/></clipPath><filter id="far-soft"><feGaussianBlur stdDeviation="11"/></filter>`;
     let body=`<g mask="url(#openEdges)">${ellipse(600,474,620,322,'url(#haze)',.67)}${ellipse(x,y,rx,ry,'url(#far-glow)',1,ellipseTransform)}<g clip-path="url(#far-window)"><path d="M420 416 Q618 ${fmt(403+j(17))} 683 ${fmt(386+j(23))} Q741 ${fmt(374+j(22))} 822 384 Q919 376 1128 ${fmt(409+j(23))} L1200 800 H420Z" fill="#2F6389" opacity=".57" filter="url(#far-soft)"/><path d="M500 431 Q790 ${fmt(408+j(16))} 1150 445 L1150 460 Q815 440 500 456Z" fill="#E7EADC" opacity=".70" filter="url(#far-soft)"/></g>${ellipse(x,y,rx,ry,'none',.58,`${ellipseTransform} stroke="#5183A8" stroke-width="1.5"`)}`;
-    const lenses=[[679,394,235,295,-30],[494,474,249,347,-33],[245,594,278,435,-35]];
-    if(r()<o.variation*.42)lenses.splice(2,0,[365,542,263,389,-34]);
+    const lenses=[[680,390,220,260,-30],[485,437,226,288,-33],[268,479,253,334,-35]];
+    if(r()<o.variation*.42)lenses.splice(2,0,[375,463,237,304,-34]);
     for(const [a,b,c,e,f] of lenses){const xx=a+j(24),yy=b+j(25),rr=c+j(17),rr2=e+j(22),t=`transform="rotate(${fmt(f+j(3))} ${fmt(xx)} ${fmt(yy)})"`;body+=ellipse(xx,yy,rr,rr2,'url(#optical-glass)',.91,`${t} stroke="#729EBF" stroke-width="1.8"`)+ellipse(xx,yy,rr-13,rr2-14,'none',.60,`${t} stroke="#E3EDF0" stroke-width="1.4"`);}
     body+=path(`M-60 726 Q605 ${fmt(255+j(30))} 1250 159`,'#D7E8EE',1.2,.62)+`</g>`;
     return wrap('Farther — a focused horizon','A series of translucent optical apertures opens towards a distant, quiet landscape.',o,body,d,1200,800);
   }
   function horizon(raw){
-    const {o,r,j}=variation(raw,'horizon'),x=723+j(19),y=384+j(12),R=471+j(19),sx=1010+j(34),sy=315+j(38),sr=125+j(20);
-    const d=openFade+`<clipPath id="horizon-window"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><radialGradient id="dawn" cx=".58" cy=".38" r=".80"><stop stop-color="#F3F1DF"/><stop offset=".35" stop-color="#C5DAE0"/><stop offset=".75" stop-color="#74A8C6"/><stop offset="1" stop-color="#285779"/></radialGradient><linearGradient id="island" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5C9DA"/><stop offset=".6" stop-color="#416E8B"/><stop offset="1" stop-color="#123A5E"/></linearGradient><radialGradient id="lime-orb" cx=".3" cy=".25" r=".85"><stop stop-color="#EFF9A2"/><stop offset=".55" stop-color="${LIME}"/><stop offset="1" stop-color="#9EBB3D"/></radialGradient><filter id="horizon-soft"><feGaussianBlur stdDeviation="16"/></filter>`;
-    let body=`<g mask="url(#openEdges)">${ellipse(690,460,590,340,'url(#haze)',.76)}${circle(x,y,R,'url(#dawn)')}<g clip-path="url(#horizon-window)"><path d="M160 465 Q380 ${fmt(362+j(45))} 570 ${fmt(437+j(20))} T1130 ${fmt(468+j(28))} L1220 800 H140Z" fill="#285779" opacity=".67" filter="url(#horizon-soft)"/><path d="M154 524 Q610 ${fmt(424+j(30))} 1192 ${fmt(555+j(25))} L1220 572 Q634 475 154 558Z" fill="#E7EADC" opacity=".51" filter="url(#horizon-soft)"/></g>`;
-    body+=circle(330+j(40),850,445+j(25),'url(#island)',.84)+circle(201+j(25),940,388+j(17),'#123A5E',.73)+circle(1190+j(19),790,391+j(19),'url(#glass)',.76)+circle(x,y,R,'none',.40,'#E1ECED',2)+`<g class="art-light">${circle(sx,sy,sr,'url(#lime-orb)',.98)}</g></g>`;
+    const {o,r,j}=variation(raw,'horizon'),x=640+j(19),y=362+j(12),rx=522+j(17),ry=311+j(12),sx=945+j(34),sy=293+j(38),sr=67+j(12);
+    const d=openFade+`<clipPath id="horizon-window"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/></clipPath><radialGradient id="dawn" cx=".58" cy=".38" r=".80"><stop stop-color="#F3F1DF"/><stop offset=".35" stop-color="#C5DAE0"/><stop offset=".75" stop-color="#74A8C6"/><stop offset="1" stop-color="#285779"/></radialGradient><linearGradient id="island" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5C9DA"/><stop offset=".6" stop-color="#416E8B"/><stop offset="1" stop-color="#123A5E"/></linearGradient><radialGradient id="lime-orb" cx=".3" cy=".25" r=".85"><stop stop-color="#EFF9A2"/><stop offset=".55" stop-color="${LIME}"/><stop offset="1" stop-color="#9EBB3D"/></radialGradient><filter id="horizon-soft"><feGaussianBlur stdDeviation="16"/></filter>`;
+    let body=`<g mask="url(#openEdges)">${ellipse(690,460,590,340,'url(#haze)',.76)}${ellipse(x,y,rx,ry,'url(#dawn)')}<g clip-path="url(#horizon-window)"><path d="M160 465 Q380 ${fmt(362+j(45))} 570 ${fmt(437+j(20))} T1130 ${fmt(468+j(28))} L1220 800 H140Z" fill="#285779" opacity=".67" filter="url(#horizon-soft)"/><path d="M154 524 Q610 ${fmt(424+j(30))} 1192 ${fmt(555+j(25))} L1220 572 Q634 475 154 558Z" fill="#E7EADC" opacity=".51" filter="url(#horizon-soft)"/></g>`;
+    body+=ellipse(350+j(40),752,455+j(25),313+j(22),'url(#island)',.84)+ellipse(195+j(25),835,390+j(17),313+j(22),'#123A5E',.73)+ellipse(1160+j(19),755,387+j(19),315+j(19),'url(#glass)',.76)+ellipse(x,y,rx,ry,'none',.40,'stroke="#E1ECED" stroke-width="2"')+`<g class="art-light">${circle(sx,sy,sr,'url(#lime-orb)',.98)}</g></g>`;
     return wrap('Open horizon','Layered blue circular islands, a luminous opening, and an accented sphere looking toward new possibilities.',o,body,d,1200,800);
   }
 
@@ -336,12 +370,12 @@
     // exact and fixed; only the separate creative path and atmosphere are varied.
     let body=ellipse(520,405,483,342,'url(#haze)',.54+j(.12))+`<g data-ce-geometry="true">${ceBlueprint}</g>`;
     const thread=`M70 ${fmt(606+j(22))} C210 ${fmt(714+j(35))} 219 ${fmt(337+j(21))} 366 ${fmt(370+j(18))} S557 ${fmt(488+j(22))} 598 ${fmt(350+j(18))} S711 ${fmt(303+j(31))} 795 ${fmt(248+j(27))} S887 ${fmt(122+j(22))} 968 ${fmt(97+j(18))}`;
-    body+='<g data-ce-overlay="true">'+path(thread,'#A9C9E6',1.35,.61)+`<g class="art-light">${path(thread,'#D4EC55',7,.23)}${path(thread,'url(#thread)',3.1,.98)}${circle(598,350,28,'url(#light)',.45)}</g></g>`;
+    body+='<g data-ce-overlay="true">'+path(thread,'#A9C9E6',1.35,.61)+`<g class="art-light">${path(thread,'#D4EC55',10,.30)}${path(thread,'#A9C236',1.25,.84)}${path(thread,'#D4EC55',3.3,.99)}${circle(598,350,34,'url(#light)',.48)}</g></g>`;
     return wrap('Responsible innovation','A precise CE-mark construction study with the exact reference geometry and a separate flowing lime hairline. It is an illustration, not product marking.',o,body,ceClip);
   }
 
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
-  const dimensions=name=>['passage','horizon'].includes(name)?{width:1200,height:800}:{width:1040,height:780};
+  const dimensions=name=>name==='meadow'?{width:1440,height:620}:['passage','horizon'].includes(name)?{width:1200,height:800}:{width:1040,height:780};
   function generate(name,opts={}){if(!Object.hasOwn(generators,name))throw new RangeError('Unknown illustration');return generators[name]({...dimensions(name),...opts});}
   const imageURL=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   return Object.freeze({generate,randomSeed,derive,sunAt,finnishClock,localInstant,imageURL,dimensions,names:Object.freeze(Object.keys(generators))});
