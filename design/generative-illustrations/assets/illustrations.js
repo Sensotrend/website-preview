@@ -15,7 +15,7 @@
   function derive(seed,key){let h=(seed>>>0)^0x811c9dc5;for(const c of key)h=Math.imul(h^c.charCodeAt(0),0x01000193);return h>>>0;}
   function options(opts={}){
     const variation=clamp(finite(opts.variation,.65)), seed=finite(opts.seed,148192)>>>0;
-    return {seed,variation,width:Math.round(clamp(finite(opts.width,W),64,4096)),height:Math.round(clamp(finite(opts.height,H),64,4096)),
+    return {seed,variation,profile:opts.profile==='compact'?'compact':'wide',width:Math.round(clamp(finite(opts.width,W),64,4096)),height:Math.round(clamp(finite(opts.height,H),64,4096)),
       motion:['once','loop'].includes(opts.motion)?opts.motion:'still',speed:clamp(finite(opts.speed,1),.5,2),instant:opts.instant instanceof Date?opts.instant:new Date(opts.instant??Date.now())};
   }
   function stream(o,key){return rng(derive(o.variation===0?148192:o.seed,key));}
@@ -93,7 +93,39 @@
     // Pollination is a gentle exchange across the field, not a central hub.
     const focal=plants.find(a=>a.kind==='signature'),left=plants[Math.max(0,plants.indexOf(focal)-2)],right=plants[Math.min(plants.length-1,plants.indexOf(focal)+2)];
     body+=path(`M${fmt(left.x-25)} ${fmt(left.y+47)} Q${fmt(left.x+80)} ${fmt(left.y-56)} ${fmt(focal.x)} ${fmt(focal.y+7)} T${fmt(right.x+42)} ${fmt(right.y-8)}`,'url(#thread)',3,.94);
-    body+=plants.map(flower).join('');
+    const blooms=plants.map(flower);
+    if(o.profile==='compact'){
+      // Reframe the same flowers: select a diverse subset from the full seeded meadow.
+      // Keep all individual petals, leaves, stems and colours from the wide artwork.
+      const cr=stream(o,'meadow-compact-camera'),cj=a=>(cr()-.5)*2*a*o.variation;
+      const cw=940,ch=650,fi=plants.indexOf(focal);
+      const picked=new Set([0,plants.length-1,fi]);
+      for(const index of [Math.round((plants.length-1)*.25),Math.round((plants.length-1)*.5),Math.round((plants.length-1)*.75)])picked.add(index);
+      // A missed duplicate is simply replaced with the most distant unused specimen.
+      while(picked.size<6){const candidates=plants.map((_,i)=>i).filter(i=>!picked.has(i));candidates.sort((a,b)=>Math.min(...[...picked].map(p=>Math.abs(p-b)))-Math.min(...[...picked].map(p=>Math.abs(p-a))));picked.add(candidates[0]);}
+      const selected=[...picked].sort((a,b)=>a-b);
+      const positions=selected.map((index,k)=>{
+        const plant=plants[index],scale=clamp(1.11+cj(.08),1.03,1.19);
+        const x=107+k*(cw-214)/(selected.length-1)+cj(12);
+        // Keep the entire blossom within the open frame; depth comes from varied roots.
+        const root=clamp(586+(k%2?7:-18)+cj(15), (plant.root-plant.y+plant.R*1.12)*scale+22, 620);
+        return {plant,index,scale,x,root,tx:x-plant.x*scale,ty:root-plant.root*scale,y:root+(plant.y-plant.root)*scale};
+      });
+      // Reframe the same undulating hills into the shorter perspective.
+      let compact=ellipse(470,355,460,292,'url(#haze)',.49)+`<g transform="translate(0 128) scale(${cw/MW} .84)">${hills}</g>`;
+      // Deliberately only three shorter distant flowers, using selected original
+      // specimens in miniature to preserve botanical identity without overcrowding.
+      for(let k=0;k<3;k++){
+        const a=plants[(fi+k*2+1)%plants.length];
+        let x=185+k*285+cj(22),y=404+cj(25),rr=14+cj(3);
+        compact+=path(`M${fmt(x)} ${fmt(y)} Q${fmt(x+cj(22))} ${fmt(y+65)} ${fmt(x+cj(26))} 552`,'url(#stem)',1.55,.46)+hair(x,y,rr*1.38,.22)+circle(x,y,rr,a.kind==='orb'?'url(#orb)':SKY,.36);
+      }
+      const f=positions.find(a=>a.index===fi),l=positions[Math.max(0,positions.indexOf(f)-2)],q=positions[Math.min(positions.length-1,positions.indexOf(f)+2)];
+      compact+=path(`M${fmt(l.x-12)} ${fmt(l.y+31)} Q${fmt(l.x+50)} ${fmt(l.y-45)} ${fmt(f.x)} ${fmt(f.y+5)} T${fmt(q.x+23)} ${fmt(q.y-10)}`,'url(#thread)',3,.94);
+      for(const a of positions)compact+=`<g data-flower-index="${a.index}" transform="translate(${fmt(a.tx)} ${fmt(a.ty)}) scale(${fmt(a.scale)})">${blooms[a.index]}</g>`;
+      return wrap('Let all flowers bloom','A closer view of the same meadow: six diverse circular flowers, with a single signature blue ring and a fine trace of shared light.',o,compact,fieldDefs,cw,ch);
+    }
+    body+=blooms.join('');
     return wrap('Let all flowers bloom','An open meadow of diverse circular flowers on shared ground, with a single signature blue ring and a fine trace of shared light.',o,body,fieldDefs,MW,MH);
   }
   function exchange(raw){
@@ -255,7 +287,15 @@
   }
   function apps(raw){
     const {o,r,j}=variation(raw,'apps'),left={x:214+j(18),y:300+j(15),R:125+j(9)},right={x:838+j(16),y:298+j(15),R:125+j(9)},middle={x:520+j(8),y:359+j(8),R:180+j(9)},lens={x:554+j(12),y:455+j(13),R:191+j(7)};
-    let body=ellipse(521,401,490,320,'url(#haze)',.69),d='';
+    const compact=o.profile==='compact',vw=compact?900:W,vh=compact?800:H;
+    if(compact){
+      // Same underlying apps, signal and lake. Recompose them in depth, without
+      // consuming another random number or stretching any circle.
+      const place=(disc,x,y,baseX,baseY,zoom)=>{disc.x=x+(disc.x-baseX)*zoom;disc.y=y+(disc.y-baseY)*zoom;disc.R*=zoom;};
+      place(left,225,210,214,300,1.15);place(right,675,210,838,298,1.15);
+      place(middle,445,405,520,359,1.28);place(lens,491,510,554,455,1.28);
+    }
+    let body=compact?ellipse(450,410,438,385,'url(#haze)',.69):ellipse(521,401,490,320,'url(#haze)',.69),d='';
     body+=circle(left.x,left.y,left.R,'#D6E4E9',.78)+hair(left.x,left.y,left.R,.52);
     // Busy radial analytical instrument: concentric scales and an abstract signal path.
     const {x:lx,y:ly,R:lr}=left;
@@ -274,7 +314,7 @@
     // Use the identical seeded terrain and ripples as the unfocused scene.
     d+=magnifiedDefs;body+=`<g clip-path="url(#app-aperture)">${circle(lens.x,lens.y,aperture,SKY,.08)}<g transform="translate(${fmt(lens.x*(1-scale))} ${fmt(lens.y*(1-scale))}) scale(${scale})">${lake.body.replaceAll('option-lake-','magnified-lake-')}</g></g>`;
     body+=signature(lens.x,lens.y,lens.R)+path(`M${fmt(lens.x-lens.R*.68)} ${fmt(lens.y-lens.R*.54)} Q${fmt(lens.x-lens.R*.25)} ${fmt(lens.y-lens.R*.88)} ${fmt(lens.x+lens.R*.15)} ${fmt(lens.y-lens.R*.74)}`,SKY,2,.66);
-    return wrap('Different ways to use health data','Three distinct circular app experiences — radial analytics, a seasonal lake and a simple sphere — with an independent optical lens in the foreground.',o,body,d);
+    return wrap('Different ways to use health data','Three distinct circular app experiences — radial analytics, a seasonal lake and a simple sphere — with an independent optical lens in the foreground.',o,body,d,vw,vh);
   }
   function star(x,y,R,fill=LIME,opacity=.95,extra=''){
     const d=[];for(let i=0;i<8;i++){const a=i*TAU/8-Math.PI/2,rr=i%2?R*.32:R;d.push(`${fmt(x+rr*Math.cos(a))} ${fmt(y+rr*Math.sin(a))}`);}
@@ -375,8 +415,8 @@
   }
 
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
-  const dimensions=name=>name==='meadow'?{width:1440,height:620}:['passage','horizon'].includes(name)?{width:1200,height:800}:{width:1040,height:780};
-  function generate(name,opts={}){if(!Object.hasOwn(generators,name))throw new RangeError('Unknown illustration');return generators[name]({...dimensions(name),...opts});}
+  const dimensions=(name,profile='wide')=>profile==='compact'&&name==='meadow'?{width:940,height:650}:profile==='compact'&&name==='apps'?{width:900,height:800}:name==='meadow'?{width:1440,height:620}:['passage','horizon'].includes(name)?{width:1200,height:800}:{width:1040,height:780};
+  function generate(name,opts={}){if(!Object.hasOwn(generators,name))throw new RangeError('Unknown illustration');return generators[name]({...dimensions(name,opts.profile),...opts});}
   const imageURL=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   return Object.freeze({generate,randomSeed,derive,sunAt,finnishClock,localInstant,imageURL,dimensions,names:Object.freeze(Object.keys(generators))});
 });

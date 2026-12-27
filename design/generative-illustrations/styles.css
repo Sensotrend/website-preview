@@ -376,3 +376,20 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
   .fhir-logo-study{grid-template-columns:64px minmax(0,1fr);gap:15px;margin-top:22px}
   .fhir-logo-study img{width:64px}
 }
+
+/* Responsive art direction. The same image element carries a narrow and a
+   wide view; intrinsic source sizes reserve the correct aspect ratio without JS. */
+.responsive-art{display:block;width:100%;min-width:0}
+.home-discovery .discovery-layout{grid-template-areas:"art intro" "art products";grid-template-rows:auto auto;row-gap:24px;align-items:start}
+.discovery-layout>.discovery-intro{grid-area:intro;align-self:end;min-width:0}
+.discovery-layout>.art{grid-area:art;align-self:center;min-width:0}
+.discovery-layout>.discovery-products{grid-area:products;align-self:start;min-width:0}
+.discovery-products .home-product-heading{margin-top:0}
+@media(max-width:790px){
+  .home-discovery .discovery-layout{grid-template-areas:"intro" "art" "products";grid-template-rows:auto auto auto;gap:22px}
+  .home-discovery .discovery-layout .art{margin:0 -6px}
+}
+@media(max-width:600px){
+  .meadow-layout .responsive-art img{aspect-ratio:940/650;height:auto;max-height:none;object-fit:contain}
+  .app-choice .responsive-art img{aspect-ratio:900/800;height:auto;object-fit:contain}
+}
