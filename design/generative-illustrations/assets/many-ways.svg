@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780">
+<title>Many ways to see</title>
+<desc>Three contrasting circular windows onto an abstract Nordic landscape, each revealing a different view.</desc>
+<defs>
+ <linearGradient id="signature" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="#548DBB"/><stop offset="1" stop-color="#17458D"/></linearGradient>
+ <radialGradient id="mist"><stop stop-color="#A9C9E6" stop-opacity=".25"/><stop offset="1" stop-color="#A9C9E6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sky" x1="0%" y1="0%" x2="12%" y2="100%"><stop stop-color="#8DB6D1"/><stop offset=".72" stop-color="#DCE8E3"/><stop offset="1" stop-color="#F0F0D8"/></linearGradient>
+ <linearGradient id="shore" x1="0%" y1="0%" x2="80%" y2="100%"><stop stop-color="#91B6CA"/><stop offset=".55" stop-color="#4B82AA"/><stop offset="1" stop-color="#17458D"/></linearGradient>
+ <linearGradient id="sea" x1="0%" y1="0%" x2="10%" y2="100%"><stop stop-color="#DFEAE6"/><stop offset=".56" stop-color="#A0C2D3"/><stop offset="1" stop-color="#3B729B"/></linearGradient>
+ <clipPath id="far"><circle cx="275" cy="369" r="177"/></clipPath><clipPath id="near"><circle cx="585" cy="319" r="234"/></clipPath><clipPath id="small"><circle cx="792" cy="521" r="150"/></clipPath>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<ellipse cx="518" cy="399" rx="496" ry="326" fill="url(#mist)"/>
+<circle cx="275" cy="369" r="217" fill="#A9C9E6" fill-opacity=".08" stroke="#17458D" stroke-opacity=".17" stroke-width="1.5"/>
+<g clip-path="url(#far)">
+ <rect x="80" y="185" width="390" height="380" fill="url(#sky)"/>
+ <path d="M65 382 Q174 338 248 340 T469 391 V560 H65Z" fill="#6C9BB8" opacity=".58"/>
+ <path d="M60 431 Q231 326 457 434 V560 H60Z" fill="url(#shore)"/>
+ <path d="M81 475 Q209 390 381 451" fill="none" stroke="#E3ECE6" stroke-opacity=".6" stroke-width="2"/>
+</g>
+<circle cx="275" cy="369" r="177" fill="none" stroke="#17458D" stroke-opacity=".6" stroke-width="1.8"/>
+<circle cx="540" cy="330" r="233" fill="none" stroke="url(#signature)" stroke-width="73.58"/>
+<g clip-path="url(#near)">
+ <rect x="332" y="72" width="510" height="490" fill="url(#sky)"/>
+ <rect x="330" y="322" width="510" height="244" fill="url(#sea)"/>
+ <path d="M328 327 Q428 300 488 304 T669 292 Q762 309 844 323Z" fill="#21577D" opacity=".74" filter="url(#soft)"/>
+ <path d="M333 336 Q430 349 490 342 T670 356 Q739 341 843 338" fill="none" stroke="#21577D" stroke-opacity=".28" stroke-width="8" filter="url(#soft)"/>
+ <path d="M338 322 H843" stroke="#FBF9F4" stroke-opacity=".75" stroke-width="3"/>
+ <path d="M363 419 Q546 389 793 427" fill="none" stroke="#17458D" stroke-opacity=".19" stroke-width="1.5"/>
+</g>
+<circle cx="585" cy="319" r="234" fill="none" stroke="#17458D" stroke-width="1.7" stroke-opacity=".6"/>
+<g clip-path="url(#small)">
+ <rect x="620" y="350" width="340" height="340" fill="url(#sea)"/>
+ <circle cx="788" cy="617" r="225" fill="url(#shore)"/>
+ <circle cx="894" cy="641" r="161" fill="#A9C9E6" fill-opacity=".57"/>
+ <path d="M599 598 Q770 438 971 571" fill="none" stroke="#D4EC55" stroke-opacity=".92" stroke-width="3"/>
+</g>
+<circle cx="792" cy="521" r="150" fill="none" stroke="#17458D" stroke-width="1.5" stroke-opacity=".58"/>
+<circle cx="692" cy="166" r="119" fill="#A9C9E6" fill-opacity=".15"/>
+<path d="M96 548 A465 465 0 0 0 956 383" fill="none" stroke="#17458D" stroke-opacity=".21" stroke-width="1.5"/>
+</svg>
