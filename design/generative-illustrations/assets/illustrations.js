@@ -241,8 +241,46 @@
     return path(d,BLUE,2.2,.88);
   }
   function community(raw){
-    const {o,r,j}=variation(raw,'community');
+    const o=options(raw);
     if(o.variant==='previous')return previousCommunity(raw);
+    if(o.variant==='gathering'||o.variant==='table')return gatheredCommunity(raw);
+    return joinedCommunity(raw);
+  }
+  function joinedCommunity(raw){
+    const {o,r,j}=variation(raw,'community-joined');
+    const x=520+j(17),y=390+j(11),R=232+j(12),t=R*3/11,mid=R-t/2,inner=R-t;
+    const n=7+Math.floor(r()*4),phase=-Math.PI/2+j(.36),weights=Array.from({length:n},()=>1+j(.16)),total=weights.reduce((a,b)=>a+b,0);
+    const segmented=o.variant==='segments',petals=o.variant==='hands';
+    const blues=['#17458D','#2868A7','#397DB2','#548FC0','#235797','#3E80B5'];
+    const point=(a,rad)=>[x+Math.cos(a)*rad,y+Math.sin(a)*rad],P=(a,rad)=>point(a,rad).map(fmt).join(' ');
+    let body=ellipse(x,y,435,373,'url(#haze)',.33),start=phase-TAU*weights[0]/total/2;
+    // The full group, not a separate central circle, occupies the signature band.
+    body+=`<g data-community-ring="true" data-outer-radius="${R}" data-band-width="${t}">`;
+    for(let i=0;i<n;i++){
+      const span=TAU*weights[i]/total,end=start+span,a=(start+end)/2,gap=.014;
+      const lo=start+gap,hi=end-gap,colour=blues[(i+Math.floor(r()*blues.length))%blues.length];
+      const h=32+j(7),[hx,hy]=point(a,R+h+9+j(3));
+      let arms='';
+      if(!segmented){
+        // A broad shoulder and two arms that narrow as they reach their neighbours.
+        const neck=t*.105;
+        const d=petals
+          ? `M${P(lo,mid+neck)} Q${P(a-span*.24,R)} ${P(a,R)} Q${P(a+span*.24,R)} ${P(hi,mid+neck)} L${P(hi,mid-neck)} Q${P(a+span*.24,inner)} ${P(a,inner)} Q${P(a-span*.24,inner)} ${P(lo,mid-neck)} Z`
+          : `M${P(lo,mid+neck*1.6)} C${P(lo+span*.18,mid+neck*1.6)} ${P(a-span*.2,R)} ${P(a,R)} C${P(a+span*.2,R)} ${P(hi-span*.18,mid+neck*1.6)} ${P(hi,mid+neck*1.6)} L${P(hi,mid-neck*1.6)} C${P(hi-span*.18,mid-neck*1.6)} ${P(a+span*.2,inner)} ${P(a,inner)} C${P(a-span*.2,inner)} ${P(lo+span*.18,mid-neck*1.6)} ${P(lo,mid-neck*1.6)} Z`;
+        arms=`<path d="${d}" fill="${colour}" data-community-arms="true"/>`;
+      }else{
+        // Segmented, logo-weight shoulder arcs. The gaps separate individuals.
+        arms=`<path d="M${P(lo,mid)} A${mid} ${mid} 0 0 1 ${P(hi,mid)}" fill="none" stroke="${colour}" stroke-width="${t}" stroke-linecap="butt" data-community-arms="true"/>`;
+      }
+      const headFill=colour,opacity=.70+r()*.28;
+      body+=`<g data-person="true">${arms}${circle(hx,hy,h,headFill,opacity,colour,1.8)}</g>`;
+      start=end;
+    }
+    body+='</g>';
+    return wrap('Shaped by lived experience','The blue circle is formed collectively by the shoulders and joined arms of distinct people. Its centre remains open.',o,body);
+  }
+  function gatheredCommunity(raw){
+    const {o,r,j}=variation(raw,'community');
     const table=o.variant==='table',x=520+j(16),y=389+j(12),R=150+j(12);
     const n=7+Math.floor(r()*3),phase=-Math.PI/2+j(.28);
     let body=ellipse(x,y,430,365,'url(#haze)',.36);
@@ -454,7 +492,7 @@
     meadow:[['default','Pale blue centre'],['blue-centre','Solid deeper blue centre'],['previous','Earlier gradient centre']],
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
-    community:[['default','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
+    community:[['default','Joined arms'],['segments','Segmented circle'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
     apps:[['default','Vivid magnifying lens'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};

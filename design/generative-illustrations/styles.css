@@ -350,7 +350,7 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
 .home-community .copy{max-width:680px}
 .app-choice .editorial-split{gap:clamp(34px,5vw,78px)}
 .fhir-logo-study{display:block;max-width:100%;margin:30px 0 0;padding:0;text-align:left}
-.fhir-logo-study img{width:134px;height:auto;margin:0}
+.fhir-logo-study img{width:134px;height:auto;margin:0 auto}
 .standards-reference + .trademark-note{margin:18px 0 0;max-width:560px}
 .about-page .founder-art{width:min(255px,100%);margin:18px 0 0 -8px}
 .about-page .story-follow{grid-template-areas:"art copy";grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
