@@ -250,14 +250,16 @@
     const {o,r,j}=variation(raw,'community-joined');
     const x=520+j(17),y=390+j(11),R=232+j(12),t=R*3/11,mid=R-t/2,inner=R-t;
     const n=7+Math.floor(r()*4),phase=-Math.PI/2+j(.36),weights=Array.from({length:n},()=>1+j(.16)),total=weights.reduce((a,b)=>a+b,0);
-    const segmented=o.variant==='segments',petals=o.variant==='hands';
+    const segmented=!['joined','hands'].includes(o.variant),petals=o.variant==='hands';
     const blues=['#17458D','#2868A7','#397DB2','#548FC0','#235797','#3E80B5'];
     const point=(a,rad)=>[x+Math.cos(a)*rad,y+Math.sin(a)*rad],P=(a,rad)=>point(a,rad).map(fmt).join(' ');
     let body=ellipse(x,y,435,373,'url(#haze)',.33),start=phase-TAU*weights[0]/total/2;
+    const seams=[];
     // The full group, not a separate central circle, occupies the signature band.
     body+=`<g data-community-ring="true" data-outer-radius="${R}" data-band-width="${t}">`;
     for(let i=0;i<n;i++){
       const span=TAU*weights[i]/total,end=start+span,a=(start+end)/2,gap=.014;
+      seams.push(start);
       const lo=start+gap,hi=end-gap,colour=blues[(i+Math.floor(r()*blues.length))%blues.length];
       const h=32+j(7),[hx,hy]=point(a,R+h+9+j(3));
       let arms='';
@@ -277,7 +279,36 @@
       start=end;
     }
     body+='</g>';
-    return wrap('Shaped by lived experience','The blue circle is formed collectively by the shoulders and joined arms of distinct people. Its centre remains open.',o,body);
+    // Accent is a separate, optional overlay. It cannot consume the random
+    // stream that chooses the people, their colours or the original blue band.
+    const energy=stream(o,'community-lime'),ej=a=>(energy()-.5)*2*a*o.variation;
+    let overlay='',extraDefs='';
+    const chosen=Math.floor(energy()*n),a=seams[chosen],b=seams[(chosen+Math.floor(n/2))%n];
+    const glowLine=(d,opacity=.85)=>path(d,LIME,7,.16*opacity)+path(d,LIME,2.4,opacity);
+    if(o.variant==='seams'){
+      // Light only at two of the actual junctions between neighbours.
+      for(const angle of [a,b]){
+        const d=`M${P(angle,inner+4)} L${P(angle,R-4)}`;
+        overlay+=glowLine(d,.98)+ellipse(...point(angle,mid),19,19,'url(#light)',.38);
+      }
+    }else if(o.variant==='orbit'){
+      // A partial arc of light travels along the collective band's inner edge.
+      // No new complete circle and no extra central symbol.
+      const begin=a+ej(.14),length=1.30+ej(.24),radius=inner+t*.26;
+      const arc=(start,len,rad)=>`M${P(start,rad)} A${fmt(rad)} ${fmt(rad)} 0 0 1 ${P(start+len,rad)}`;
+      const [x1,y1]=point(begin,radius),[x2,y2]=point(begin+length,radius);
+      extraDefs=`<linearGradient id="community-arc-light" gradientUnits="userSpaceOnUse" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"><stop stop-color="${LIME}" stop-opacity=".04"/><stop offset=".32" stop-color="${LIME}"/><stop offset=".75" stop-color="${LIME}"/><stop offset="1" stop-color="${LIME}" stop-opacity=".16"/></linearGradient>`;
+      overlay+=path(arc(begin,length,radius),'url(#community-arc-light)',8,.24)+path(arc(begin,length,radius),'url(#community-arc-light)',3.2,.98);
+      overlay+=path(arc(b+.12,.37+ej(.08),inner+t*.23),LIME,1.8,.74);
+    }else if(o.variant==='current'){
+      // A fine, independent gesture passes through the circle, recalling
+      // exchange rather than a glowing border. The same blue bodies stay intact.
+      const d=`M${fmt(x-431)} ${fmt(y+198+ej(24))} C${fmt(x-311)} ${fmt(y+278+ej(23))} ${fmt(x-274)} ${fmt(y+39+ej(22))} ${fmt(x-171)} ${fmt(y+77+ej(12))} S${fmt(x-26)} ${fmt(y+131+ej(26))} ${fmt(x+87)} ${fmt(y-24+ej(17))} S${fmt(x+270)} ${fmt(y-120+ej(19))} ${fmt(x+424)} ${fmt(y-205+ej(24))}`;
+      extraDefs=`<linearGradient id="community-current-light" gradientUnits="userSpaceOnUse" x1="${fmt(x-431)}" y1="${fmt(y+198)}" x2="${fmt(x+424)}" y2="${fmt(y-205)}"><stop stop-color="${LIME}" stop-opacity=".05"/><stop offset=".28" stop-color="${LIME}" stop-opacity=".92"/><stop offset=".67" stop-color="${LIME}" stop-opacity=".99"/><stop offset="1" stop-color="${LIME}" stop-opacity=".08"/></linearGradient>`;
+      overlay+=path(d,'url(#community-current-light)',10,.25)+path(d,'url(#community-current-light)',3.1,.98);
+    }
+    if(overlay)body+=`<g data-community-energy="${o.variant}">${overlay}</g>`;
+    return wrap('Shaped by lived experience','The blue circle is formed collectively by the shoulders and joined arms of distinct people. Its centre remains open.',o,body,extraDefs);
   }
   function gatheredCommunity(raw){
     const {o,r,j}=variation(raw,'community');
@@ -492,7 +523,7 @@
     meadow:[['default','Pale blue centre'],['blue-centre','Solid deeper blue centre'],['previous','Earlier gradient centre']],
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
-    community:[['default','Joined arms'],['segments','Segmented circle'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
+    community:[['default','Segmented circle'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
     apps:[['default','Vivid magnifying lens'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
