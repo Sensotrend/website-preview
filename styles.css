@@ -309,3 +309,94 @@ html[lang="fi"] .closing-vision .container > *{min-width:0}
   .primary-nav.open a{flex-shrink:0}
 }
 @media(max-width:390px){.primary-nav.open{margin-inline:-16px}}
+
+/* Exploration: illustrations support the headings without competing with the project narrative. */
+.section-art-heading{min-width:0}
+.section-illustration{max-width:510px;margin-top:26px}
+.section-illustration img{display:block;width:100%;height:auto}
+.section-illustration.compact{max-width:470px}
+@media(max-width:790px){.section-illustration{max-width:min(100%,390px);margin:10px auto 0}.section-illustration.compact{max-width:min(100%,340px)}}
+
+/* Standalone licensed HL7 FHIR flame; preserve its original colours and proportions. */
+.fhir-logo-study{max-width:350px;margin-inline:auto;text-align:center;padding-inline:12px}
+.fhir-logo-study img{width:132px;height:auto;max-width:100%;margin:42px auto}
+.fhir-logo-study .trademark-note{margin:0 auto}
+
+/* Certificate text alternative: labels and values remain readable at high zoom. */
+.certificate-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 28px;margin:0}
+.certificate-facts dt{font-weight:700;color:var(--ink)}
+.certificate-facts dd{margin:0;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+@media(max-width:790px){.certificate-facts{grid-template-columns:1fr;gap:0}.certificate-facts dd{margin-bottom:20px}.certificate-facts dd:last-child{margin-bottom:0}}
+
+/* Art direction: a consistent vocabulary, varied page rhythm.
+   Decorative art follows the copy in the document regardless of its desktop position. */
+.art-first{grid-template-areas:"art copy"}
+.art-first>.copy{grid-area:copy;min-width:0}
+.art-first>.art{grid-area:art;min-width:0}
+.home-discovery{padding-block:90px}
+.home-discovery .editorial-split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(34px,5vw,76px)}
+.home-discovery .art{margin:0 -16px 0 -12px}
+.home-ecosystem{padding-block:84px 40px}
+.meadow-layout{display:grid;gap:12px;min-width:0}
+.meadow-copy{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);column-gap:clamp(32px,5vw,76px);align-items:start}
+.meadow-copy h2{grid-column:1;grid-row:1/3;max-width:560px;margin:0}
+.meadow-copy p{grid-column:2;grid-row:1;margin:0 0 16px}
+.meadow-copy .link{grid-column:2;grid-row:2;justify-self:start;margin:0}
+.meadow-layout .art{width:100%;min-width:0;margin:0}
+.meadow-layout img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain}
+.home-community{padding-block:72px}
+.home-community .editorial-split{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px)}
+.home-community .editorial-split .open-art{margin:0}
+.home-community .editorial-split .open-art img{height:auto;max-height:330px}
+.home-community .copy{max-width:680px}
+.app-choice .editorial-split{gap:clamp(34px,5vw,78px)}
+.fhir-logo-study{display:block;max-width:100%;margin:30px 0 0;padding:0;text-align:left}
+.fhir-logo-study img{width:134px;height:auto;margin:0 auto}
+/* On two-column layouts, keep the heading at the top and centre the flame
+   within the space that remains, rather than pinning it below the title. */
+@media(min-width:791px){
+  #standards .section-art-heading{align-self:stretch;display:flex;flex-direction:column}
+  #standards .fhir-logo-study{flex:1;display:grid;place-items:center}
+}
+.standards-reference + .trademark-note{margin:18px 0 0;max-width:560px}
+.about-page .founder-art{width:min(255px,100%);margin:18px 0 0 -8px}
+.about-page .story-follow{grid-template-areas:"art copy";grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.about-page .story-follow>.copy{grid-area:copy;min-width:0}
+.about-page .story-follow>.art{grid-area:art;min-width:0}
+.about-page .story-follow .open-art img{aspect-ratio:3/2}
+@media(max-width:1050px){
+  .home-discovery{padding-block:72px}
+  .home-community{padding-block:60px}
+  .home-ecosystem{padding-block:64px 32px}
+}
+@media(max-width:790px){
+  .art-first,.home-discovery .editorial-split,.home-community .editorial-split,.about-page .story-follow{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art";gap:25px}
+  .home-discovery .art{margin:0 -6px}
+  .meadow-copy{display:block}
+  .meadow-copy h2{margin-bottom:20px}
+  .meadow-copy p{margin-bottom:18px}
+  .meadow-layout{gap:14px}
+  .home-discovery,.home-community{padding-block:56px}
+  .home-ecosystem{padding-block:56px 26px}
+  .meadow-layout img{max-height:none}
+  .home-community .editorial-split .open-art img{max-height:265px}
+  .fhir-logo-study{margin-top:22px}
+  .fhir-logo-study img{width:94px}
+}
+
+/* Responsive art direction. The same image element carries a narrow and a
+   wide view; intrinsic source sizes reserve the correct aspect ratio without JS. */
+.responsive-art{display:block;width:100%;min-width:0}
+.home-discovery .discovery-layout{grid-template-areas:"art intro" "art products";grid-template-rows:auto auto;row-gap:24px;align-items:start}
+.discovery-layout>.discovery-intro{grid-area:intro;align-self:end;min-width:0}
+.discovery-layout>.art{grid-area:art;align-self:center;min-width:0}
+.discovery-layout>.discovery-products{grid-area:products;align-self:start;min-width:0}
+.discovery-products .home-product-heading{margin-top:0}
+@media(max-width:790px){
+  .home-discovery .discovery-layout{grid-template-areas:"intro" "art" "products";grid-template-rows:auto auto auto;gap:22px}
+  .home-discovery .discovery-layout .art{margin:0 -6px}
+}
+@media(max-width:600px){
+  .meadow-layout .responsive-art img{aspect-ratio:940/650;height:auto;max-height:none;object-fit:contain}
+  .app-choice .responsive-art img{aspect-ratio:900/800;height:auto;object-fit:contain}
+}
