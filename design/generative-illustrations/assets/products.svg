@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<title>Clarity – individual data coming together</title>
+<defs>
+ <radialGradient id="lens" cx=".35" cy=".29" r=".8"><stop stop-color="#eef1e6"/><stop offset=".65" stop-color="#a9c9e6"/><stop offset="1" stop-color="#6097bd"/></radialGradient>
+ <clipPath id="detail"><circle cx="517" cy="303" r="190"/></clipPath>
+ <linearGradient id="flow" x2="100%" y2="0"><stop stop-color="#8ab7ce"/><stop offset=".6" stop-color="#17458d"/><stop offset="1" stop-color="#b5cae0"/></linearGradient>
+</defs>
+<circle cx="285" cy="305" r="220" fill="none" stroke="#17458d" stroke-width="69.29"/>
+<circle cx="553" cy="300" r="251" fill="#17458d" fill-opacity=".08"/>
+<circle cx="517" cy="303" r="190" fill="url(#lens)"/>
+<g clip-path="url(#detail)" fill="none" stroke="url(#flow)" stroke-width="1.5" opacity=".7">
+<path d="M280 228 C377 331 424 320 467 246.0 S547 160 589 227 S700 387.0 780 273"/>
+<path d="M280 241 C377 344 424 333 467 256.4 S547 173 589 240 S700 397.4 780 286"/>
+<path d="M280 254 C377 357 424 346 467 266.8 S547 186 589 253 S700 407.8 780 299"/>
+<path d="M280 267 C377 370 424 359 467 277.2 S547 199 589 266 S700 418.2 780 312"/>
+<path d="M280 280 C377 383 424 372 467 287.6 S547 212 589 279 S700 428.6 780 325"/>
+<path d="M280 293 C377 396 424 385 467 298.0 S547 225 589 292 S700 439.0 780 338"/>
+<path d="M280 306 C377 409 424 398 467 308.4 S547 238 589 305 S700 449.4 780 351"/>
+<path d="M280 319 C377 422 424 411 467 318.8 S547 251 589 318 S700 459.8 780 364"/>
+<path d="M280 332 C377 435 424 424 467 329.2 S547 264 589 331 S700 470.2 780 377"/>
+<path d="M280 345 C377 448 424 437 467 339.6 S547 277 589 344 S700 480.6 780 390"/>
+<path d="M280 358 C377 461 424 450 467 350.0 S547 290 589 357 S700 491.0 780 403"/>
+<path d="M280 371 C377 474 424 463 467 360.4 S547 303 589 370 S700 501.4 780 416"/>
+<path d="M280 384 C377 487 424 476 467 370.8 S547 316 589 383 S700 511.8 780 429"/>
+<path d="M280 397 C377 500 424 489 467 381.20000000000005 S547 329 589 396 S700 522.2 780 442"/>
+<path d="M280 410 C377 513 424 502 467 391.6 S547 342 589 409 S700 532.6 780 455"/>
+<path d="M280 423 C377 526 424 515 467 402.0 S547 355 589 422 S700 543.0 780 468"/>
+<path d="M280 436 C377 539 424 528 467 412.4 S547 368 589 435 S700 553.4 780 481"/>
+<path d="M280 449 C377 552 424 541 467 422.8 S547 381 589 448 S700 563.8 780 494"/>
+<path d="M280 462 C377 565 424 554 467 433.20000000000005 S547 394 589 461 S700 574.2 780 507"/>
+<path d="M280 475 C377 578 424 567 467 443.6 S547 407 589 474 S700 584.6 780 520"/>
+<path d="M280 488 C377 591 424 580 467 454.0 S547 420 589 487 S700 595.0 780 533"/>
+<path d="M280 501 C377 604 424 593 467 464.4 S547 433 589 500 S700 605.4 780 546"/>
+<path d="M280 514 C377 617 424 606 467 474.8 S547 446 589 513 S700 615.8 780 559"/>
+<path d="M280 527 C377 630 424 619 467 485.20000000000005 S547 459 589 526 S700 626.2 780 572"/>
+</g>
+<circle cx="517" cy="303" r="190" fill="none" stroke="#17458d" stroke-width="1.5"/>
+<circle cx="609" cy="176" r="103" fill="#a9c9e6" fill-opacity=".2"/>
+<circle cx="735" cy="389" r="71" fill="#a9c9e6" fill-opacity=".4"/>
+<circle cx="557" cy="302" r="242" fill="none" stroke="#17458d" opacity=".5" stroke-width="1.5"/>
+<g clip-path="url(#detail)"><path d="M280 371 C377 474 424 463 467 360.4 S547 303 589 370 S700 501.4 780 416" stroke="#d4ec55" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,3 @@
+# Preview only; page-level noindex is also set.
+User-agent: *
+Disallow: /

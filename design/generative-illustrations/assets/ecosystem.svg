@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<title>Open systems – a field of independent connections</title>
+<defs><radialGradient id="ball" cx=".28" cy=".25" r=".85"><stop stop-color="#c5e0ed"/><stop offset=".62" stop-color="#739fc7"/><stop offset="1" stop-color="#17458d"/></radialGradient></defs>
+<circle cx="455" cy="306" r="265" fill="#17458d" fill-opacity=".08"/>
+<circle cx="455" cy="306" r="205" fill="none" stroke="#17458d" stroke-width="64.57"/>
+<circle cx="455" cy="306" r="183" fill="#a9c9e6" fill-opacity=".2"/>
+<circle cx="423" cy="308" r="310" stroke="#17458d" stroke-width="1.5" fill="none" opacity=".58"/>
+<circle cx="590" cy="302" r="234" stroke="#17458d" stroke-width="1.5" fill="none" opacity=".35"/>
+<circle cx="653" cy="175" r="68" fill="url(#ball)"/>
+<circle cx="738" cy="379" r="82" fill="#a9c9e6" fill-opacity=".4"/>
+<circle cx="265" cy="428" r="98" fill="#a9c9e6" fill-opacity=".2"/>
+<circle cx="190" cy="200" r="45" fill="#17458d"/>
+<path d="M190 200Q445 34 653 175T738 379" stroke="#17458d" stroke-width="1.5" fill="none" opacity=".66"/>
+<path d="M261 428Q482 489 652 392" stroke="#d4ec55" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
