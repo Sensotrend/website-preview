@@ -412,7 +412,7 @@
     const lake=lakeDisc(o,middle.x,middle.y,middle.R,'option-lake');d+=lake.defs;body+=o.variant==='subtle'?lake.body:`<g opacity=".68" filter="url(#quiet-app)">${lake.body}</g>`;
     // Independent foreground magnifying ring, always inspecting the reflection. The
     // same scene is visible inside the optical aperture at a different scale.
-    const aperture=lens.R*8/11,scale=o.variant==='subtle'?1.09:1.36;d+=`<clipPath id="app-aperture"><circle cx="${lens.x}" cy="${lens.y}" r="${aperture}"/></clipPath><filter id="quiet-app" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".4"/></filter><filter id="vivid-app" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.25"/></filter><filter id="lensShadow"><feGaussianBlur stdDeviation="7"/></filter>`;
+    const aperture=lens.R*8/11,scale=1.09;d+=`<clipPath id="app-aperture"><circle cx="${lens.x}" cy="${lens.y}" r="${aperture}"/></clipPath><filter id="quiet-app" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".4"/></filter><filter id="vivid-app" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.25"/></filter><filter id="lensShadow"><feGaussianBlur stdDeviation="7"/></filter>`;
     body+=circle(lens.x+10,lens.y+15,lens.R*.865,'none',.13,'#102E57',lens.R*3/11,'filter="url(#lensShadow)"');
     // Leave the area beyond the scene transparent, so the lens transmits the page surface.
     const magnifiedDefs=lake.defs.replaceAll('option-lake-','magnified-lake-');
@@ -524,7 +524,7 @@
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     community:[['default','Segmented circle'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
-    apps:[['default','Vivid magnifying lens'],['subtle','Subtle optical effect']]
+    apps:[['default','Vivid lens colours'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
   const dimensions=(name,profile='wide')=>profile==='compact'&&name==='meadow'?{width:940,height:650}:profile==='compact'&&name==='apps'?{width:900,height:800}:name==='meadow'?{width:1440,height:620}:['passage','horizon'].includes(name)?{width:1200,height:800}:{width:1040,height:780};
