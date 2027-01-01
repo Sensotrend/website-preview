@@ -255,6 +255,38 @@
     const point=(a,rad)=>[x+Math.cos(a)*rad,y+Math.sin(a)*rad],P=(a,rad)=>point(a,rad).map(fmt).join(' ');
     let body=ellipse(x,y,435,373,'url(#haze)',.33),start=phase-TAU*weights[0]/total/2;
     const seams=[];
+    // Exploratory treatments are independent of the people and their geometry.
+    // The published default and its static fallback remain byte-identical.
+    if(['atmosphere','shared-light','living-field'].includes(o.variant)){
+      const atmos=stream(o,'community-atmosphere'),aj=a=>(atmos()-.5)*2*a*o.variation;
+      let layer='';
+      if(o.variant==='atmosphere'){
+        // A broad, soft Nordic light with open edges. No additional logo ring.
+        layer+=ellipse(x-110+aj(32),y+105+aj(22),405,240,'url(#haze)',.86);
+        layer+=ellipse(x+165+aj(30),y-90+aj(26),260,230,'url(#haze)',.72);
+        layer+=ellipse(x,y+215,340,95,'url(#haze)',.56);
+        layer+=hair(x-220+aj(28),y+145+aj(24),123,.13);
+        layer+=hair(x+224+aj(26),y-133+aj(20),149,.12);
+      }else if(o.variant==='shared-light'){
+        // Overlapping translucent fields of light gather behind the people.
+        for(let i=0;i<5;i++){
+          const a=phase+i*TAU/5+aj(.22),[cx,cy]=point(a,R*.82+aj(22));
+          layer+=ellipse(cx,cy,177+aj(24),158+aj(21),'url(#haze)',.94);
+          layer+=circle(cx,cy,126+aj(20),SKY,.10);
+        }
+        layer+=ellipse(x,y,145,145,'url(#haze)',.7);
+      }else{
+        // A living field of softly bounded circular forms, not a diagram or orbit.
+        for(let i=0;i<12;i++){
+          const a=phase+i*TAU/12+aj(.19),[cx,cy]=point(a,R+88+aj(46)),rad=32+atmos()*70;
+          layer+=ellipse(cx,cy,rad*1.6,rad*1.35,'url(#haze)',.76);
+          layer+=circle(cx,cy,rad,SKY,.08+atmos()*.08);
+          if(i%3===0)layer+=hair(cx,cy,rad*1.18,.18);
+        }
+        layer+=ellipse(x-20,y+190,380,112,'url(#haze)',.65);
+      }
+      body+=`<g data-community-atmosphere="${o.variant}">${layer}</g>`;
+    }
     // The full group, not a separate central circle, occupies the signature band.
     body+=`<g data-community-ring="true" data-outer-radius="${R}" data-band-width="${t}">`;
     for(let i=0;i<n;i++){
@@ -523,7 +555,7 @@
     meadow:[['default','Pale blue centre'],['blue-centre','Solid deeper blue centre'],['previous','Earlier gradient centre']],
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
-    community:[['default','Segmented circle'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
+    community:[['default','Segmented circle'],['atmosphere','Nordic atmosphere'],['shared-light','Shared light'],['living-field','Living field'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
     apps:[['default','Vivid lens colours'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
