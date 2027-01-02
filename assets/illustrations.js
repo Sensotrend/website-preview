@@ -242,7 +242,9 @@
   }
   function community(raw){
     const o=options(raw);
-    if(['living-circle','room-for-one','becoming'].includes(o.variant.replace(/-inner$/,'')))return livingCommunity(raw);
+    // The website uses the almost-joined, circular-inner-edge community.
+    if(o.variant==='default')return livingCommunity({...raw,variant:'room-for-one-near-inner'});
+    if(['living-circle','room-for-one','becoming'].includes(o.variant.replace(/(?:-near)?-inner$/,'')))return livingCommunity(raw);
     if(o.variant==='previous')return previousCommunity(raw);
     if(o.variant==='gathering'||o.variant==='table')return gatheredCommunity(raw);
     return joinedCommunity(raw);
@@ -252,7 +254,7 @@
   function livingCommunity(raw){
     const {o,r,j}=variation(raw,'community-living');
     const x=512+j(13),y=390+j(8),R=191+j(9),n=8+Math.floor(r()*2),phase=-Math.PI/2+j(.29);
-    const treatment=o.variant.replace(/-inner$/,''),circular=treatment!==o.variant;
+    const treatment=o.variant.replace(/(?:-near)?-inner$/,''),circular=treatment!==o.variant,near=o.variant.endsWith('-near-inner');
     const open=treatment!=='living-circle',expansive=treatment==='becoming',innerR=R-30;
     // High-precision arc coordinates preserve one common geometric inner edge.
     const arcFmt=v=>String(Math.round(v*1e6)/1e6),arcXY=p=>p.map(arcFmt).join(' ');
@@ -293,7 +295,9 @@
       // Draw the same traits in every treatment. Only placement and orientation
       // change, so the studio compares like with like at a shared seed.
       const distanceOut=r()*21,drift=j(7),lift=j(8),turnSign=r()<.5?-1:1,turnAmount=.13+r()*.16,settledTurn=j(.035),arrivalScale=.69+r()*.12;
-      const shift=arriving?(expansive?64:49)+distanceOut:0;
+      // The near treatments leave a small, seed-dependent opening rather than
+      // separating the arriving figure entirely from the circle.
+      const shift=arriving?(near?(expansive?22:14)+distanceOut*.45:(expansive?64:49)+distanceOut):0;
       const dx=Math.cos(a)*shift+drift,dy=Math.sin(a)*shift+lift;
       // A circular-edge arriving figure uses its settled shape exactly. The whole
       // person can be moved and rotated back into place, without stretching it.
@@ -318,7 +322,7 @@
       const headAngle=mid+j(.035),[hx,hy]=point(headAngle,radii[2]+width/2+head+8+j(3),drawDx,drawDy);
       const arm=`<path d="${d}" fill="${colour}" opacity="${fmt(.87+r()*.13)}" data-community-arms="true" data-band-width="${fmt(width)}"/>`;
       const pivot=point(mid,radii[2]);
-      const moved=circular&&arriving?` transform="translate(${fmt(Math.cos(a)*shift)} ${fmt(Math.sin(a)*shift)}) rotate(${fmt(turnSign*turnAmount*180/Math.PI)} ${xy(pivot)})"`:'';
+      const moved=circular&&arriving?` transform="translate(${fmt(Math.cos(a)*shift)} ${fmt(Math.sin(a)*shift)}) rotate(${fmt(turnSign*turnAmount*(near?.35:1)*180/Math.PI)} ${xy(pivot)})"`:'';
       figures.push({arriving,svg:`<g data-person="true" data-person-index="${i}"${arriving?' data-arriving="true"':''}${moved}>${arm}${circle(hx,hy,head,colour,.79+r()*.2)}</g>`});
     });
     // The arriving figures are intentionally part of the same visual language,
@@ -340,7 +344,7 @@
     let body=ellipse(x,y,435,373,'url(#haze)',.33),start=phase-TAU*weights[0]/total/2;
     const seams=[];
     // Exploratory treatments are independent of the people and their geometry.
-    // The published default and its static fallback remain byte-identical.
+    // The earlier segmented illustration remains available for comparison.
     if(['atmosphere','shared-light','living-field'].includes(o.variant)){
       const atmos=stream(o,'community-atmosphere'),aj=a=>(atmos()-.5)*2*a*o.variation;
       let layer='';
@@ -648,7 +652,7 @@
     meadow:[['default','Pale blue centre'],['blue-centre','Solid deeper blue centre'],['previous','Earlier gradient centre']],
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
-    community:[['default','Segmented circle'],['living-circle','A living circle'],['living-circle-inner','A living circle · circular inner edge'],['room-for-one','Room for one more'],['room-for-one-inner','Room for one more · circular inner edge'],['becoming','Always becoming'],['becoming-inner','Always becoming · circular inner edge'],['atmosphere','Nordic atmosphere'],['shared-light','Shared light'],['living-field','Living field'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['joined-inner','Joined arms · circular inner edge'],['hands','Organic circle'],['hands-inner','Organic circle · circular inner edge'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
+    community:[['default','Room for one more · almost together (website)'],['segments','Segmented circle'],['living-circle','A living circle'],['living-circle-inner','A living circle · circular inner edge'],['room-for-one','Room for one more'],['room-for-one-inner','Room for one more · circular inner edge'],['becoming','Always becoming'],['becoming-inner','Always becoming · circular inner edge'],['becoming-near-inner','Always becoming · almost together'],['atmosphere','Nordic atmosphere'],['shared-light','Shared light'],['living-field','Living field'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['joined-inner','Joined arms · circular inner edge'],['hands','Organic circle'],['hands-inner','Organic circle · circular inner edge'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
     apps:[['default','Vivid lens colours'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
