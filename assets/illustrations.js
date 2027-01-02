@@ -242,9 +242,80 @@
   }
   function community(raw){
     const o=options(raw);
+    if(['living-circle','room-for-one','becoming'].includes(o.variant))return livingCommunity(raw);
     if(o.variant==='previous')return previousCommunity(raw);
     if(o.variant==='gathering'||o.variant==='table')return gatheredCommunity(raw);
     return joinedCommunity(raw);
+  }
+  // A blue circle that is made by people, not a circle divided into pieces.
+  // Three exploratory degrees of openness; the established artwork stays unchanged.
+  function livingCommunity(raw){
+    const {o,r,j}=variation(raw,'community-living');
+    const x=512+j(13),y=390+j(8),R=191+j(9),n=8+Math.floor(r()*2),phase=-Math.PI/2+j(.29);
+    const open=o.variant!=='living-circle',expansive=o.variant==='becoming';
+    const weights=Array.from({length:n},()=>.70+r()*.62),total=weights.reduce((a,b)=>a+b,0);
+    const colours=['#17458D','#235797','#397DB2','#548FC0','#2868A7','#3F82B5'];
+    const point=(a,rad,dx=0,dy=0)=>[x+Math.cos(a)*rad+dx,y+Math.sin(a)*rad+dy];
+    const xy=p=>p.map(fmt).join(' ');
+    const distance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+    // Interpolate a few hand-like contours into smooth, individually shaped ribbons.
+    function curve(points){
+      let d='';
+      for(let i=0;i<points.length-1;i++){
+        const a=points[Math.max(0,i-1)],b=points[i],c=points[i+1],e=points[Math.min(points.length-1,i+2)];
+        const p=b.map((v,k)=>v+(c[k]-a[k])/6),q=c.map((v,k)=>v-(e[k]-b[k])/6);
+        d+=` C${xy(p)} ${xy(q)} ${xy(c)}`;
+      }
+      return d;
+    }
+    const slots=[];let start=phase-TAU*weights[0]/total/2;
+    for(let i=0;i<n;i++){
+      const span=TAU*weights[i]/total,end=start+span;
+      slots.push({start,end,a:(start+end)/2,span});start=end;
+    }
+    // Leave space for people approaching from the sides rather than squeezing
+    // them into a predetermined slot. The opening can be in either direction.
+    const side=r()<.5?0:Math.PI;
+    const nearest=angle=>slots.reduce((best,s,i)=>distance(s.a,angle)<distance(slots[best].a,angle)?i:best,0);
+    const arrivals=new Set(open?[nearest(side)]:[]);
+    if(expansive)arrivals.add(nearest(side+Math.PI));
+    let body=ellipse(x-53,y+54,386,286,'url(#haze)',.70)+ellipse(x+107,y-90,275,250,'url(#haze)',.50);
+    body+=hair(x-210+j(25),y+105+j(18),108,.11)+hair(x+217+j(26),y-121+j(22),137,.12);
+    body+=`<g data-community-ring="true" data-community-living="${o.variant}">`;
+    const figures=[];
+    slots.forEach(({start,end,a,span},i)=>{
+      const arriving=arrivals.has(i),colour=colours[(i+Math.floor(r()*colours.length))%colours.length];
+      // Widths differ between people and vary gently within each person's shape.
+      const width=39+r()*39,head=23+r()*12,offset= -14+r()*31;
+      // Draw the same traits in every treatment. Only placement and orientation
+      // change, so the studio compares like with like at a shared seed.
+      const distanceOut=r()*21,drift=j(7),lift=j(8),turnSign=r()<.5?-1:1,turnAmount=.13+r()*.16,settledTurn=j(.035),arrivalScale=.69+r()*.12;
+      const shift=arriving?(expansive?64:49)+distanceOut:0;
+      const dx=Math.cos(a)*shift+drift,dy=Math.sin(a)*shift+lift;
+      const turn=arriving?turnSign*turnAmount:settledTurn,shrink=arriving?arrivalScale:1;
+      const gapStart=.037+r()*.046,gapEnd=.037+r()*.046;
+      const lo=a+(start+gapStart-a)*shrink+turn,hi=a+(end-gapEnd-a)*shrink+turn;
+      const mid=(lo+hi)/2,slant=j(7),bulge=4+r()*12;
+      const widths=[.66+r()*.15,.83+r()*.14,1,.80+r()*.19,.62+r()*.19];
+      const radii=[R+offset-slant,R+offset+bulge*.55,R+offset+bulge,R+offset+bulge*.25,R+offset+slant];
+      const angles=[lo,lo+(hi-lo)*.25,mid,lo+(hi-lo)*.75,hi];
+      const outer=angles.map((angle,k)=>point(angle,radii[k]+width*widths[k]/2,dx,dy));
+      const inner=angles.map((angle,k)=>point(angle,radii[k]-width*widths[k]/2,dx,dy));
+      const cap=(angle,k,sign)=>{
+        const p=point(angle,radii[k],dx,dy),extension=width*widths[k]*.31;
+        return [p[0]-Math.sin(angle)*extension*sign,p[1]+Math.cos(angle)*extension*sign];
+      };
+      const d=`M${xy(outer[0])}${curve(outer)} Q${xy(cap(hi,4,1))} ${xy(inner[4])}${curve([...inner].reverse())} Q${xy(cap(lo,0,-1))} ${xy(outer[0])} Z`;
+      const headAngle=mid+j(.035),[hx,hy]=point(headAngle,radii[2]+width/2+head+8+j(3),dx,dy);
+      const arm=`<path d="${d}" fill="${colour}" opacity="${fmt(.87+r()*.13)}" data-community-arms="true" data-band-width="${fmt(width)}"/>`;
+      figures.push({arriving,svg:`<g data-person="true" data-person-index="${i}"${arriving?' data-arriving="true"':''}>${arm}${circle(hx,hy,head,colour,.79+r()*.2)}</g>`});
+    });
+    // The arriving figures are intentionally part of the same visual language,
+    // with an open place in the circle and no arrows or diagrammatic cues.
+    for(const f of figures)if(!f.arriving)body+=f.svg;
+    for(const f of figures)if(f.arriving)body+=f.svg;
+    body+='</g>';
+    return wrap('Shaped by lived experience','Different people form an imperfect and open blue circle. Some are still finding their place in the community.',o,body);
   }
   function joinedCommunity(raw){
     const {o,r,j}=variation(raw,'community-joined');
@@ -555,7 +626,7 @@
     meadow:[['default','Pale blue centre'],['blue-centre','Solid deeper blue centre'],['previous','Earlier gradient centre']],
     individual:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
     origin:[['default','Open head and shoulders'],['flat','Flat blue head'],['previous','Earlier shaded portrait']],
-    community:[['default','Segmented circle'],['atmosphere','Nordic atmosphere'],['shared-light','Shared light'],['living-field','Living field'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
+    community:[['default','Segmented circle'],['living-circle','A living circle'],['room-for-one','Room for one more'],['becoming','Always becoming'],['atmosphere','Nordic atmosphere'],['shared-light','Shared light'],['living-field','Living field'],['seams','Light between people'],['orbit','Light around the circle'],['current','Shared current'],['joined','Joined arms'],['hands','Organic circle'],['gathering','Gathered around a circle'],['table','Round table'],['previous','Earlier group portrait']],
     apps:[['default','Vivid lens colours'],['subtle','Subtle optical effect']]
   }[name]||[['default','Current composition']]);
   const generators={meadow,reflection,exchange,individual,community,shared,apps,european,space,responsible,shaped,origin,passage,horizon};
